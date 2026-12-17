@@ -6,7 +6,7 @@ from .project import Project, preset_bytes
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog='mdms cli', description='Gera uma ROM multi-jogos de Mega Drive (menu MDMS, mapper SSF).')
+    ap = argparse.ArgumentParser(prog='mdms cli', description='Gera uma ROM multi-jogos de Mega Drive (menu Genesis Pak Studio, mapper SSF).')
     ap.add_argument('games', nargs='+', help='ROMs (.bin/.md/.gen/.smd)')
     ap.add_argument('-o', '--output', help='arquivo de saída (padrão: N_in_1.bin)')
     ap.add_argument('--cover', action='append', default=[], metavar='N=IMAGEM', help='capa do jogo N (1..): ex. 1=sonic.png')

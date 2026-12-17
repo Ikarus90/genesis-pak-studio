@@ -1,4 +1,4 @@
-/* MDMS no navegador: o mesmo código Python roda dentro da página (Pyodide). Nada é enviado a nenhum servidor.
+/* Genesis Pak Studio no navegador: o mesmo código Python roda dentro da página (Pyodide). Nada é enviado a nenhum servidor.
    - Mostra uma TELA DE CARREGAMENTO que bloqueia o uso até tudo estar carregado e testado.
    - Intercepta fetch('/api/...') e responde chamando mdms.webapi.handle(). */
 (function () {
@@ -15,9 +15,9 @@
       if (done !== v) { try { sessionStorage.setItem('mdms_reload', v); } catch (e) {} location.reload(); }
     }
   }).catch(() => {});
-  const STEPS = ['Baixando o motor Python', 'Baixando Pillow e numpy', 'Carregando o código do MDMS', 'Testando (imagens, ROM e prévia)'];
+  const STEPS = ['Baixando o motor Python', 'Baixando Pillow e numpy', 'Carregando o código do Genesis Pak Studio', 'Testando (imagens, ROM e prévia)'];
   let ready = null, handler = null, ui = null, t0 = Date.now();
-  const log = (...a) => { try { console.log('[MDMS]', ...a); } catch (e) {} };
+  const log = (...a) => { try { console.log('[Genesis Pak Studio]', ...a); } catch (e) {} };
 
   // ---------- tela de carregamento ----------
   function buildUI() {
@@ -32,7 +32,7 @@
       '#boot button{margin-top:12px;background:#ffc400;color:#111;border:0;border-radius:6px;padding:8px 16px;font:inherit;font-weight:600;cursor:pointer}';
     document.head.appendChild(st);
     const el = document.createElement('div'); el.id = 'boot';
-    el.innerHTML = '<div class="box"><h1>MDMS · carregando…</h1><p>Preparando o programa no seu navegador. Na primeira vez baixa cerca de 15 MB; depois fica em cache. ' +
+    el.innerHTML = '<div class="box"><h1>Genesis Pak Studio · carregando…</h1><p>Preparando o programa no seu navegador. Na primeira vez baixa cerca de 15 MB; depois fica em cache. ' +
       'O programa só abre quando tudo estiver carregado e testado.</p><ol>' + STEPS.map(s => '<li>' + s + '</li>').join('') +
       '</ol><div class="bar"><div></div></div><div class="msg"></div></div>';
     document.body.appendChild(el);
@@ -71,7 +71,7 @@
       const py = await withTimeout(window.loadPyodide({ indexURL: PYODIDE }), 240000, 'ao iniciar o motor Python');
       i = 1; step(1, 'Baixando Pillow e numpy…');
       await withTimeout(py.loadPackage(['pillow', 'numpy']), 240000, 'ao baixar Pillow/numpy');
-      i = 2; step(2, 'Extraindo o código do MDMS…');
+      i = 2; step(2, 'Extraindo o código do Genesis Pak Studio…');
       const r = await origFetch('mdms.zip?v=' + (window.MDMS_VER || '')); if (!r.ok) throw new Error('mdms.zip não encontrado (HTTP ' + r.status + ')');
       py.FS.writeFile('/mdms.zip', new Uint8Array(await r.arrayBuffer()));
       py.runPython("import sys, zipfile\nzipfile.ZipFile('/mdms.zip').extractall('/app')\nsys.path.insert(0, '/app')");

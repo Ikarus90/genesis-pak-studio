@@ -188,7 +188,7 @@ def build_header(title, total_size):
     t = ascii_up(title, 48).ljust(48)
     h = bytearray(b' ' * 256)
     def put(o, s): h[o:o + len(s)] = s.encode('latin1')
-    put(0x00, 'SEGA SSF        '); put(0x10, '(C)MDMS 2026.NOV'); put(0x20, t); put(0x50, t)
+    put(0x00, 'SEGA SSF        '); put(0x10, '(C)GPAK 2026.NOV'); put(0x20, t); put(0x50, t)
     put(0x80, 'GM 00000000-00'); put(0x90, 'J6'); put(0xB0, ' ' * 12)
     h[0xA0:0xA8] = struct.pack('>II', 0, total_size - 1)
     h[0xA8:0xB0] = struct.pack('>II', 0xFF0000, 0xFFFFFF)

@@ -1,6 +1,6 @@
-# MDMS — Criador de ROMs multi-jogos para Mega Drive / Genesis
+# Genesis Pak Studio — Criador de ROMs multi-jogos para Mega Drive / Genesis
 
-**MDMS** (Mega Drive Multi-ROM Studio) é um programa com interface gráfica que **roda online, direto no navegador** (sem instalar nada) e junta vários jogos de Mega Drive numa só ROM, com um **menu próprio** no estilo do 6-Pak / multirom do KRIKzz:
+**Genesis Pak Studio** (Genesis Pak Studio) é um programa com interface gráfica que **roda online, direto no navegador** (sem instalar nada) e junta vários jogos de Mega Drive numa só ROM, com um **menu próprio** no estilo do 6-Pak / multirom do KRIKzz:
 fundo animado, capas de 80×80 por jogo, música de menu, som de mover/confirmar e animação em cascata ao trocar de jogo.
 
 > English summary: a GUI tool (runs online in the browser + CLI) that builds multi-game Mega Drive/Genesis ROMs using the **SSF mapper**
@@ -26,7 +26,7 @@ fundo animado, capas de 80×80 por jogo, música de menu, som de mover/confirmar
 
 ## Versão online (grátis, no navegador)
 
-**https://ikarus90.github.io/mdms-multirom/** — o mesmo código Python roda dentro da página (Pyodide/WebAssembly), hospedado no
+**https://ikarus90.github.io/genesis-pak-studio/** — o mesmo código Python roda dentro da página (Pyodide/WebAssembly), hospedado no
 GitHub Pages. **Seus jogos e imagens ficam no seu computador; nada é enviado a nenhum servidor.** A primeira abertura baixa ~15 MB do
 motor Python; depois o navegador guarda em cache. Funciona em Windows, Linux e macOS (Chrome/Edge/Firefox atuais).
 Detalhes e como publicar em [docs/WEB.md](docs/WEB.md). Notas de cada versão: [releases/](releases/) e [CHANGELOG.md](CHANGELOG.md).

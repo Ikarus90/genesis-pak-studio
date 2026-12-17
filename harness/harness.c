@@ -1,4 +1,4 @@
-/* Minimal Mega Drive model for testing the MDMS menu with Musashi. */
+/* Minimal Mega Drive model for testing the Genesis Pak Studio menu with Musashi. */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>

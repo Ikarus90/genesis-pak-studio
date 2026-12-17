@@ -11,7 +11,7 @@ Estudada rodando uma ROM 6-Pak no emulador de teste (para isso o harness ganhou 
 * Durante a animação o título some; “PRESS START” volta depois.
 * Fundo (plano B): hscroll por linha e HInt.
 
-## Como o MDMS faz (`menu.c`)
+## Como o Genesis Pak Studio faz (`menu.c`)
 * Posições X das 3 capas visíveis: `XSLOT = {4, 15, 26}` colunas; ordem de saída/entrada em tabelas `ORD`, `EXITC`, `ENTERC`.
 * Atraso entre blocos `STAG = 7` quadros; a animação inteira dura ~35 quadros (o original, ~52).
 * Funções: `draw_cover_cols` (desenha colunas de uma capa), `load_cover_buf`, `draw_title`, `show_game`, `anim_begin(dir)`,

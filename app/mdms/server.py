@@ -192,7 +192,7 @@ def handle(method, path, query, body=b''):
 
 
 class H(BaseHTTPRequestHandler):
-    server_version = 'MDMS/1.0'
+    server_version = 'GenesisPakStudio/1.0'
 
     def log_message(self, *a): pass
 
@@ -243,7 +243,7 @@ def main(argv=None):
     port = free_port()
     srv = ThreadingHTTPServer(('127.0.0.1', port), H)
     url = 'http://127.0.0.1:%d/' % port
-    print('MDMS rodando em', url, flush=True)
+    print('Genesis Pak Studio rodando em', url, flush=True)
     if '--no-browser' not in argv: threading.Timer(0.4, open_browser, [url]).start()
     if '--keep' not in argv:
         def watchdog():

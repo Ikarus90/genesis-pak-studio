@@ -12,7 +12,7 @@ html = html.replace('<head>', '<head>\n<meta http-equiv="Cache-Control" content=
 html = html.replace('</head>', '<script>window.MDMS_VER="%s"</script>\n<script src="web.js?v=%s"></script>\n</head>' % (ver, ver), 1)
 note = ('<div style="background:#1c2330;color:#cfd6e4;font:13px system-ui,sans-serif;padding:6px 14px;text-align:center">'
         'Versão no navegador: seus jogos e imagens ficam no seu computador, nada é enviado a nenhum servidor. '
-        '<a style="color:#8fb4ff" href="https://github.com/Ikarus90/mdms-multirom">código-fonte</a> · versão ' + ver + '</div>')
+        '<a style="color:#8fb4ff" href="https://github.com/Ikarus90/genesis-pak-studio">código-fonte</a> · versão ' + ver + '</div>')
 html = re.sub(r'(<body[^>]*>)', lambda m: m.group(1) + '\n' + note, html, count=1)
 open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(html)
 open(os.path.join(out, 'version.txt'), 'w').write(ver)

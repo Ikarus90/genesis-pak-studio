@@ -32,3 +32,6 @@
 ## 6.3
 - Dither de verdade: não reduz mais à paleta de 9 bits antes de pontilhar (fundo, conversor e capas).
 - README principal só com a versão online. Notas completas em `releases/README.md`.
+
+## 6.4
+- Renomeado para **Genesis Pak Studio** (interface, textos, documentação, links do repositório). Pacote interno continua `mdms`.

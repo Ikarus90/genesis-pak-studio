@@ -1,7 +1,10 @@
 # Versões e notas de lançamento
 
-**Use a versão online:** https://ikarus90.github.io/mdms-multirom/ — sempre a mais recente, sem instalar nada.
+**Use a versão online:** https://ikarus90.github.io/genesis-pak-studio/ — sempre a mais recente, sem instalar nada.
 Seus jogos e imagens ficam no seu computador; nada é enviado a nenhum servidor.
+
+## Novo nome: Genesis Pak Studio
+O programa e o repositório agora se chamam **Genesis Pak Studio** (antes MDMS). O endereço da versão online é https://ikarus90.github.io/genesis-pak-studio/ . O nome interno do pacote Python (`mdms`) e os arquivos antigos não mudaram.
 
 ## 6.3 — dither visível e página principal só online
 - **Dither funciona de verdade:** antes as cores eram reduzidas à paleta de 9 bits *antes* do pontilhado, então ele não tinha efeito em padrões e degradês. Agora, com dither ligado, a imagem é pontilhada na conversão (vale para fundo, conversor e capas), e a prévia mostra a diferença.
@@ -16,7 +19,7 @@ Seus jogos e imagens ficam no seu computador; nada é enviado a nenhum servidor.
 - Página web: mostra o número da versão, pede ao navegador para não guardar cópia antiga e se recarrega sozinha se estiver desatualizada.
 
 ## 6.1 — versão web estável
-- **Tela de carregamento** que bloqueia o uso até o motor Python, Pillow/numpy e o código do MDMS estarem carregados e passarem num **autoteste** (imagens, ROM e prévia).
+- **Tela de carregamento** que bloqueia o uso até o motor Python, Pillow/numpy e o código do Genesis Pak Studio estarem carregados e passarem num **autoteste** (imagens, ROM e prévia).
 - **Corrigido:** a interceptação de `fetch` quebrava os downloads do próprio Pyodide, travando em "Carregando motor Python" (e causando ROMs não carregadas e prévia preta).
 - Mensagem de erro com a etapa que falhou e botão "Tentar de novo".
 

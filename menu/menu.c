@@ -1,4 +1,4 @@
-/* MDMS - Mega Drive multi-game menu (own implementation).
+/* Genesis Pak Studio - Mega Drive multi-game menu (own implementation).
  * Runs from ROM window 0 of an SSF-style mapper. All data comes from the
  * config block at CFG_ADDR written by the generator. */
 #include "cfg.h"

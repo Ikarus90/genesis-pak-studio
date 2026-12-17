@@ -8,7 +8,7 @@ servidor local usa. Nada vai para a rede além do download do Pyodide.
 ## Publicar (uma vez)
 
 1. No GitHub: **Settings → Pages → Build and deployment → Source: "Deploy from a branch"**, branch `main`, pasta **`/docs`** → Save.
-2. Em ~1 minuto o site fica em `https://<usuario>.github.io/mdms-multirom/`.
+2. Em ~1 minuto o site fica em `https://<usuario>.github.io/genesis-pak-studio/`.
 
 ## Atualizar o site depois de mudar o código
 

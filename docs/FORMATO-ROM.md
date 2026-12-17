@@ -16,7 +16,7 @@ Bloco 1…N (512 KB cada)       jogos, um após o outro (cada jogo ocupa ceil(ta
 
 | Campo | Significado |
 |---|---|
-| `magic` = `'MDMS'`, `version`, `ngames`, `flags`, `conf_delay` | identificação e opções (`F_BG`, `F_BGFULL`, `F_MUSIC`, `F_SFXMOVE`, `F_SFXCONF`) |
+| `magic` = `'Genesis Pak Studio'`, `version`, `ngames`, `flags`, `conf_delay` | identificação e opções (`F_BG`, `F_BGFULL`, `F_MUSIC`, `F_SFXMOVE`, `F_SFXCONF`) |
 | `ui_tiles`, `ui_ntiles` | tiles de fonte/moldura (UI) |
 | `bg_tiles`, `bg_ntiles`, `bg_w`, `bg_h`, `bg_map`, `bg_pal` | fundo (padrão repetido ou tela inteira) |
 | `scroll_x`, `scroll_y` | velocidade do fundo |

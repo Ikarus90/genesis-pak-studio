@@ -1,4 +1,4 @@
-# MDMS v6 para Linux (AppImage em partes)
+# Genesis Pak Studio v6 para Linux (AppImage em partes)
 
 O arquivo foi dividido em partes de 8 MB para caber no repositório. Para montar, o jeito mais fácil é rodar `sh juntar.sh` (junta, confere o hash e dá permissão). Ou manualmente:
 
