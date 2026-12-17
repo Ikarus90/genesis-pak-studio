@@ -146,7 +146,7 @@ canvas#screen{width:100%;image-rendering:pixelated;border-radius:6px;border:1px 
 <script>
 const $=s=>document.querySelector(s); let S=null, sel=0, busy=0;
 function showTab(id){document.querySelectorAll('.pane').forEach(p=>p.hidden=p.dataset.pane!=id);
-  document.querySelectorAll('#tabbar button').forEach(b=>b.classList.toggle('on',b.dataset.tab==id));try{localStorage.setItem('mdms.tab',id)}catch(e){}}
+  document.querySelectorAll('#tabbar button').forEach(b=>b.classList.toggle('on',b.dataset.tab==id));try{localStorage.setItem('genesispak.tab',id)}catch(e){}}
 const api=async(path,opt={})=>{const r=await fetch(path,opt); if(!r.ok){let m='erro';try{m=(await r.json()).error}catch(e){} throw new Error(m)} return r};
 const post=async(path,body)=>{const r=await api(path,{method:'POST',body}); return r};
 // images come through api() (works with the local server and with the in-browser Python build)
@@ -338,8 +338,8 @@ const PV=(()=>{
   requestAnimationFrame(t=>{tPrev=t;draw(t)});
   return {refresh,move,jump,get state(){return {cur,anim:!!anim}}};
 })();
-try{showTab(localStorage.getItem('mdms.tab')||'games')}catch(e){showTab('games')}
-if(!window.MDMS_WEB)setInterval(()=>fetch('/api/ping').catch(()=>{}),5000);load();
+try{showTab(localStorage.getItem('genesispak.tab')||'games')}catch(e){showTab('games')}
+if(!window.GPS_WEB)setInterval(()=>fetch('/api/ping').catch(()=>{}),5000);load();
 </script>
 </body>
 </html>

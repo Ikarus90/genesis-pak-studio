@@ -22,10 +22,10 @@ cd genesis-pak-studio
 python -m venv .venv
 .venv\Scripts\python -m pip install pillow numpy
 set PYTHONPATH=%CD%\app
-.venv\Scripts\python -m mdms
+.venv\Scripts\python -m genesispak
 ```
 
-CLI: `.venv\Scripts\python -m mdms cli --help`.
+CLI: `.venv\Scripts\python -m genesispak cli --help`.
 
 ## Problemas comuns
 
@@ -39,7 +39,7 @@ CLI: `.venv\Scripts\python -m mdms cli --help`.
 
 ## Quer gerar um `.exe`?
 
-Ainda não existe. Quem quiser continuar o projeto pode empacotar com **PyInstaller** (`pyinstaller --onefile -n Genesis Pak Studio app/mdms/__main__.py
---add-data "app/mdms/data;mdms/data" --add-data "app/mdms/static;mdms/static"`, rodando no Windows — ajuste os caminhos de dados) ou
+Ainda não existe. Quem quiser continuar o projeto pode empacotar com **PyInstaller** (`pyinstaller --onefile -n Genesis Pak Studio app/genesispak/__main__.py
+--add-data "app/genesispak/data;genesispak/data" --add-data "app/genesispak/static;genesispak/static"`, rodando no Windows — ajuste os caminhos de dados) ou
 com o Python embutido. Veja também o histórico do Git (commit "Adiciona versão para Windows") para scripts de um pacote portátil.
 Pull requests são bem-vindos.

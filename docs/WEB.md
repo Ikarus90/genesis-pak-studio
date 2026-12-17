@@ -1,8 +1,8 @@
 # Versão web (GitHub Pages)
 
-O site publicado é **estático**: `docs/index.html` (a mesma interface do app), `docs/web.js` e `docs/mdms.zip` (o código Python).
-Ao abrir, `web.js` carrega o **Pyodide** (Python em WebAssembly, pela CDN jsDelivr) com Pillow e numpy, extrai `mdms.zip` e passa a
-responder às chamadas `fetch('/api/...')` da interface chamando `mdms.webapi.handle()` — o mesmo roteador (`server.Router`) que o
+O site publicado é **estático**: `docs/index.html` (a mesma interface do app), `docs/web.js` e `docs/genesispak.zip` (o código Python).
+Ao abrir, `web.js` carrega o **Pyodide** (Python em WebAssembly, pela CDN jsDelivr) com Pillow e numpy, extrai `genesispak.zip` e passa a
+responder às chamadas `fetch('/api/...')` da interface chamando `genesispak.webapi.handle()` — o mesmo roteador (`server.Router`) que o
 servidor local usa. Nada vai para a rede além do download do Pyodide.
 
 ## Publicar (uma vez)
@@ -13,7 +13,7 @@ servidor local usa. Nada vai para a rede além do download do Pyodide.
 ## Atualizar o site depois de mudar o código
 
 ```sh
-python3 web/build_web.py docs     # regenera docs/index.html, web.js e mdms.zip
+python3 web/build_web.py docs     # regenera docs/index.html, web.js e genesispak.zip
 git add docs && git commit -m "Atualiza site" && git push
 ```
 

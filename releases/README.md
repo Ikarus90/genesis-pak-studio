@@ -4,7 +4,7 @@
 Seus jogos e imagens ficam no seu computador; nada é enviado a nenhum servidor.
 
 ## Novo nome: Genesis Pak Studio
-O programa e o repositório agora se chamam **Genesis Pak Studio** (antes MDMS). O endereço da versão online é https://ikarus90.github.io/genesis-pak-studio/ . O nome interno do pacote Python (`mdms`) e os arquivos antigos não mudaram.
+O programa e o repositório agora se chamam **Genesis Pak Studio** (antes MDMS). O endereço da versão online é https://ikarus90.github.io/genesis-pak-studio/ . O pacote Python passou de `mdms` para `genesispak` (`python -m genesispak`). Os arquivos antigos em `linux-v6/` e `windows/` mantêm o nome MDMS (arquivo).
 
 ## 6.3 — dither visível e página principal só online
 - **Dither funciona de verdade:** antes as cores eram reduzidas à paleta de 9 bits *antes* do pontilhado, então ele não tinha efeito em padrões e degradês. Agora, com dither ligado, a imagem é pontilhada na conversão (vale para fundo, conversor e capas), e a prévia mostra a diferença.

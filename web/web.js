@@ -1,18 +1,18 @@
 /* Genesis Pak Studio no navegador: o mesmo código Python roda dentro da página (Pyodide). Nada é enviado a nenhum servidor.
    - Mostra uma TELA DE CARREGAMENTO que bloqueia o uso até tudo estar carregado e testado.
-   - Intercepta fetch('/api/...') e responde chamando mdms.webapi.handle(). */
+   - Intercepta fetch('/api/...') e responde chamando genesispak.webapi.handle(). */
 (function () {
   'use strict';
-  window.MDMS_WEB = true;
+  window.GPS_WEB = true;
   document.documentElement.classList.add('web');
   const PYODIDE = 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/';
   const origFetch = window.fetch.bind(window);
   // se a página em cache for antiga, recarrega uma vez para pegar a versão nova
   origFetch('version.txt?t=' + Date.now(), {cache: 'no-store'}).then(r => r.ok ? r.text() : '').then(v => {
     v = (v || '').trim();
-    if (v && window.MDMS_VER && v !== String(window.MDMS_VER)) {
-      let done = ''; try { done = sessionStorage.getItem('mdms_reload'); } catch (e) {}
-      if (done !== v) { try { sessionStorage.setItem('mdms_reload', v); } catch (e) {} location.reload(); }
+    if (v && window.GPS_VER && v !== String(window.GPS_VER)) {
+      let done = ''; try { done = sessionStorage.getItem('gps_reload'); } catch (e) {}
+      if (done !== v) { try { sessionStorage.setItem('gps_reload', v); } catch (e) {} location.reload(); }
     }
   }).catch(() => {});
   const STEPS = ['Baixando o motor Python', 'Baixando Pillow e numpy', 'Carregando o código do Genesis Pak Studio', 'Testando (imagens, ROM e prévia)'];
@@ -72,10 +72,10 @@
       i = 1; step(1, 'Baixando Pillow e numpy…');
       await withTimeout(py.loadPackage(['pillow', 'numpy']), 240000, 'ao baixar Pillow/numpy');
       i = 2; step(2, 'Extraindo o código do Genesis Pak Studio…');
-      const r = await origFetch('mdms.zip?v=' + (window.MDMS_VER || '')); if (!r.ok) throw new Error('mdms.zip não encontrado (HTTP ' + r.status + ')');
-      py.FS.writeFile('/mdms.zip', new Uint8Array(await r.arrayBuffer()));
-      py.runPython("import sys, zipfile\nzipfile.ZipFile('/mdms.zip').extractall('/app')\nsys.path.insert(0, '/app')");
-      const api = py.pyimport('mdms.webapi');
+      const r = await origFetch('genesispak.zip?v=' + (window.GPS_VER || '')); if (!r.ok) throw new Error('genesispak.zip não encontrado (HTTP ' + r.status + ')');
+      py.FS.writeFile('/genesispak.zip', new Uint8Array(await r.arrayBuffer()));
+      py.runPython("import sys, zipfile\nzipfile.ZipFile('/genesispak.zip').extractall('/app')\nsys.path.insert(0, '/app')");
+      const api = py.pyimport('genesispak.webapi');
       i = 3; step(3, 'Executando o autoteste…');
       const res = String(api.selftest()); log('autoteste:', res);
       clearInterval(tick);

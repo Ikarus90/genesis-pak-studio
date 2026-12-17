@@ -1,4 +1,4 @@
-"""Command-line interface:  mdms cli build -o out.bin game1.bin game2.bin [options]"""
+"""Command-line interface:  genesispak cli build -o out.bin game1.bin game2.bin [options]"""
 import argparse, os, sys
 from PIL import Image
 from . import builder, gfx
@@ -6,7 +6,7 @@ from .project import Project, preset_bytes
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog='mdms cli', description='Gera uma ROM multi-jogos de Mega Drive (menu Genesis Pak Studio, mapper SSF).')
+    ap = argparse.ArgumentParser(prog='genesispak cli', description='Gera uma ROM multi-jogos de Mega Drive (menu Genesis Pak Studio, mapper SSF).')
     ap.add_argument('games', nargs='+', help='ROMs (.bin/.md/.gen/.smd)')
     ap.add_argument('-o', '--output', help='arquivo de saída (padrão: N_in_1.bin)')
     ap.add_argument('--cover', action='append', default=[], metavar='N=IMAGEM', help='capa do jogo N (1..): ex. 1=sonic.png')

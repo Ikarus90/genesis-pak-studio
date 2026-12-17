@@ -3,7 +3,7 @@ usage: python3 mkt1.py [n_games] [music.vgm sfx_move.vgm sfx_confirm.vgm]"""
 import sys, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'app'))
-from mdms import builder
+from genesispak import builder
 
 
 def fake(n, size):

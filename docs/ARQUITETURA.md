@@ -1,7 +1,7 @@
 # Arquitetura
 
 ```
- imagens/ROMs/VGMs ──► app/mdms (Python) ──► ROM .bin
+ imagens/ROMs/VGMs ──► app/genesispak (Python) ──► ROM .bin
                          │  gfx.py        conversão de capas/fundos (quantização 9 bits, tiles 4bpp)
                          │  vgmconv.py    VGM -> stream YM2612/PSG por VBlank
                          │  builder.py    layout da ROM, cabeçalho, CFG, recursos, patch de $A130F1
@@ -10,12 +10,12 @@
                          │  server.py     servidor HTTP local (stdlib) + API da interface
                          │  cli.py        linha de comando
                          └  static/index.html   interface (HTML/JS único)
- menu/menu.c ──► clang m68k ──► ccfix.py ──► mklink.py ──► menu.bin ──► app/mdms/data/menu.bin
+ menu/menu.c ──► clang m68k ──► ccfix.py ──► mklink.py ──► menu.bin ──► app/genesispak/data/menu.bin
 ```
 
-## Aplicativo (`app/mdms`)
+## Aplicativo (`app/genesispak`)
 
-* **Servidor local**: `python -m mdms` sobe um `ThreadingHTTPServer` em `127.0.0.1`, abre o navegador e se encerra ~20 s depois que a
+* **Servidor local**: `python -m genesispak` sobe um `ThreadingHTTPServer` em `127.0.0.1`, abre o navegador e se encerra ~20 s depois que a
   página para de enviar `ping`. Endpoints principais: `/api/state`, `/api/game`, `/api/bg`, `/api/settings`, `/api/convert`,
   `/api/img/{bg,ui,info}.png` e `/api/img/cover/N.png` (camadas da prévia animada), `/api/save_file` (salva o PNG do conversor numa pasta), `/api/build`, `/api/rom`, `/api/save`.
 * **Conversor de imagens**: usa as mesmas funções que a geração da ROM (`gfx.convert_cover` / `convert_background`), então a

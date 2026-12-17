@@ -1,5 +1,5 @@
 #!/bin/sh
-# Builds MDMS-x86_64.AppImage (needs: python3.13 with Pillow + numpy, appimagetool, and network the first time).
+# Builds GenesisPakStudio-x86_64.AppImage (needs: python3.13 with Pillow + numpy, appimagetool, and network the first time).
 # usage: packaging/build_appimage.sh [path/to/appimagetool]
 set -e
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -9,7 +9,7 @@ PYBIN="$(command -v python3)"
 PYVER="$($PYBIN -c 'import sys;print("%d.%d"%sys.version_info[:2])')"
 PYLIB="$($PYBIN -c 'import sysconfig;print(sysconfig.get_path("stdlib"))')"
 SITE="$($PYBIN -c 'import PIL,os;print(os.path.dirname(os.path.dirname(PIL.__file__)))')"
-AD="$OUT/MDMS.AppDir"
+AD="$OUT/GenesisPakStudio.AppDir"
 rm -rf "$AD"; mkdir -p "$AD/usr/bin" "$AD/usr/lib/python$PYVER/site-packages" "$AD/usr/app"
 cp "$(readlink -f "$PYBIN")" "$AD/usr/bin/python3"
 # stdlib (no tests/GUI/pip) + the two third-party packages we need
@@ -21,9 +21,9 @@ rm -rf "$AD/usr/lib/python$PYVER/site-packages/numpy/f2py" "$AD/usr/lib/python$P
 # non-glibc shared libs needed by the interpreter / stdlib extension modules
 for f in "$AD/usr/bin/python3" "$AD"/usr/lib/python$PYVER/lib-dynload/*.so; do
   ldd "$f" 2>/dev/null | awk '/=> \/(usr\/local|opt)/{print $3}' ; done | sort -u | while read l; do cp -L "$l" "$AD/usr/lib/"; done
-cp -r "$ROOT/mdms" "$AD/usr/app/"
-cp "$ROOT/packaging/mdms.desktop" "$AD/"; cp "$ROOT/packaging/mdms.png" "$AD/mdms.png"
+cp -r "$ROOT/genesispak" "$AD/usr/app/"
+cp "$ROOT/packaging/genesispak.desktop" "$AD/"; cp "$ROOT/packaging/genesispak.png" "$AD/genesispak.png"
 cp "$ROOT/packaging/AppRun" "$AD/AppRun"; chmod +x "$AD/AppRun"
 mkdir -p "$OUT"
-ARCH=x86_64 "$AT" --appimage-extract-and-run "$AD" "$OUT/MDMS-x86_64.AppImage" 2>&1 | tail -5 || ARCH=x86_64 "$AT" "$AD" "$OUT/MDMS-x86_64.AppImage"
-ls -la "$OUT/MDMS-x86_64.AppImage"
+ARCH=x86_64 "$AT" --appimage-extract-and-run "$AD" "$OUT/GenesisPakStudio-x86_64.AppImage" 2>&1 | tail -5 || ARCH=x86_64 "$AT" "$AD" "$OUT/GenesisPakStudio-x86_64.AppImage"
+ls -la "$OUT/GenesisPakStudio-x86_64.AppImage"

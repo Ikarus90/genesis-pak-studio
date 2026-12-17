@@ -23,9 +23,9 @@ harness/*.regs
 harness/*.final
 # never commit game ROMs or console BIOS files
 *.bin
-!app/mdms/data/menu.bin
-!app/mdms/data/font.bin
+!app/genesispak/data/menu.bin
+!app/genesispak/data/font.bin
 *.gen
 *.smd
 tmss.md
-app/mdms/data/presets/
+app/genesispak/data/presets/

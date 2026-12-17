@@ -1,7 +1,7 @@
 # Atalhos de desenvolvimento
 .PHONY: menu harness appimage test clean web
 menu:            ## recompila o menu (C -> 68000) e copia menu.bin para o app
-	sh menu/build.sh && cp menu/menu.bin app/mdms/data/menu.bin
+	sh menu/build.sh && cp menu/menu.bin app/genesispak/data/menu.bin
 harness:         ## compila o emulador de teste (precisa de harness/musashi)
 	$(MAKE) -C harness
 appimage:        ## empacota o AppImage (precisa do appimagetool)

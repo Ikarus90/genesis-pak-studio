@@ -21,7 +21,7 @@ fundo animado, capas de 80×80 por jogo, música de menu, som de mover/confirmar
 | **Conversor de imagens** | Mostra como a imagem ficará no Mega Drive, permite **salvar o PNG em uma pasta** e **aplicar direto** como capa de um jogo escolhido ou como fundo do menu, sem salvar no computador. |
 | **Pré-visualização** | Prévia **animada** na própria interface: fundo rolando e a cascata de capas ao trocar de jogo (setas do teclado ou botões), refletindo as opções escolhidas. |
 | **Interface** | Uma **aba** por função: Jogos, Fundo, Textos e cores, Música e sons, Conversor, Cartucho e gerar. A prévia fica sempre ao lado. |
-| **Gerar** | Baixa a ROM (`N_in_1.bin`) e mostra relatório (blocos usados, avisos). Também há **CLI** (`mdms cli`). |
+| **Gerar** | Baixa a ROM (`N_in_1.bin`) e mostra relatório (blocos usados, avisos). Também há **CLI** (`genesispak cli`). |
 | **Compatibilidade de jogos** | Escritas em `$A130F1` (controle de SRAM, usado por Sonic & Knuckles / Sonic 3) são neutralizadas automaticamente, pois no mapper SSF esse registrador é a janela 0 (o menu). |
 
 ## Versão online (grátis, no navegador)
@@ -37,8 +37,8 @@ Quem preferir pode rodar o mesmo código no próprio computador (Python 3.11+, P
 
 ```sh
 pip install pillow numpy
-PYTHONPATH=app python3 -m mdms            # interface
-PYTHONPATH=app python3 -m mdms cli --help
+PYTHONPATH=app python3 -m genesispak            # interface
+PYTHONPATH=app python3 -m genesispak cli --help
 ```
 
 A ROM gerada funciona em Mega EverDrive e em emuladores com mapper SSF (ex.: BlastEm, com a ROM carregada como SSF pelo cabeçalho
@@ -48,7 +48,7 @@ A ROM gerada funciona em Mega EverDrive e em emuladores com mapper SSF (ex.: Bla
 
 ```
 web/             versão para navegador (web.js + build_web.py; o site gerado fica em docs/)
-app/mdms/        aplicativo Python (gfx, vgmconv, builder, project, preview, server, cli, static/index.html)
+app/genesispak/        aplicativo Python (gfx, vgmconv, builder, project, preview, server, cli, static/index.html)
 app/packaging/   script do AppImage (Linux, uso avançado)
 releases/        notas de versão e builds antigos (Linux/Windows, arquivados)
 app/tools/       utilitários (ex.: bakefont.py gera a fonte do menu)
@@ -60,7 +60,7 @@ docs/            documentação técnica
 ## Desenvolver
 
 ```sh
-make menu        # recompila menu/menu.c -> app/mdms/data/menu.bin (clang m68k)
+make menu        # recompila menu/menu.c -> app/genesispak/data/menu.bin (clang m68k)
 git clone https://github.com/kstenerud/Musashi harness/musashi
 make test        # ROM sintética -> emulador -> harness/t1.png (imagem do menu)
 make appimage APPIMAGETOOL=/caminho/appimagetool

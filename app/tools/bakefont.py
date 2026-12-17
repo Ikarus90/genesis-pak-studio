@@ -14,7 +14,7 @@ for c in range(0x20, 0x60):
             if yy < 16 and im.getpixel((x, yy)) > 127: v |= 0x80 >> x
         rows.append(v)
     out += bytes(rows)
-open('mdms/data/font.bin', 'wb').write(out)
+open('genesispak/data/font.bin', 'wb').write(out)
 # preview
 pv = Image.new('L', (64 * 9, 9), 0)
 for i in range(64):

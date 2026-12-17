@@ -45,11 +45,11 @@ ul{margin:6px 0 0 18px;padding:0}
 .carttab td:nth-child(2){white-space:nowrap}.carttab .no{color:var(--bad)}.carttab .yes{color:var(--ok)}.carttab small{display:block;color:var(--mut)}
 canvas#screen{width:100%;image-rendering:pixelated;border-radius:6px;border:1px solid var(--line);background:#000;display:block}
 </style>
-<script>window.MDMS_VER="1797539515"</script>
-<script src="web.js?v=1797539515"></script>
+<script>window.GPS_VER="1797539557"</script>
+<script src="web.js?v=1797539557"></script>
 </head>
 <body>
-<div style="background:#1c2330;color:#cfd6e4;font:13px system-ui,sans-serif;padding:6px 14px;text-align:center">Versão no navegador: seus jogos e imagens ficam no seu computador, nada é enviado a nenhum servidor. <a style="color:#8fb4ff" href="https://github.com/Ikarus90/genesis-pak-studio">código-fonte</a> · versão 1797539515</div>
+<div style="background:#1c2330;color:#cfd6e4;font:13px system-ui,sans-serif;padding:6px 14px;text-align:center">Versão no navegador: seus jogos e imagens ficam no seu computador, nada é enviado a nenhum servidor. <a style="color:#8fb4ff" href="https://github.com/Ikarus90/genesis-pak-studio">código-fonte</a> · versão 1797539557</div>
 <header><h1>Genesis Pak Studio · Criador de ROM Multi-Jogos para Mega Drive</h1><small>menu próprio · mapper SSF (Mega EverDrive e compatíveis) · capas, fundo, música e sons</small></header>
 <nav class="tabbar" id="tabbar">
   <button data-tab="games">🎮 Jogos<span class="cnt" id="gcnt">0</span></button>
@@ -150,7 +150,7 @@ canvas#screen{width:100%;image-rendering:pixelated;border-radius:6px;border:1px 
 <script>
 const $=s=>document.querySelector(s); let S=null, sel=0, busy=0;
 function showTab(id){document.querySelectorAll('.pane').forEach(p=>p.hidden=p.dataset.pane!=id);
-  document.querySelectorAll('#tabbar button').forEach(b=>b.classList.toggle('on',b.dataset.tab==id));try{localStorage.setItem('mdms.tab',id)}catch(e){}}
+  document.querySelectorAll('#tabbar button').forEach(b=>b.classList.toggle('on',b.dataset.tab==id));try{localStorage.setItem('genesispak.tab',id)}catch(e){}}
 const api=async(path,opt={})=>{const r=await fetch(path,opt); if(!r.ok){let m='erro';try{m=(await r.json()).error}catch(e){} throw new Error(m)} return r};
 const post=async(path,body)=>{const r=await api(path,{method:'POST',body}); return r};
 // images come through api() (works with the local server and with the in-browser Python build)
@@ -342,8 +342,8 @@ const PV=(()=>{
   requestAnimationFrame(t=>{tPrev=t;draw(t)});
   return {refresh,move,jump,get state(){return {cur,anim:!!anim}}};
 })();
-try{showTab(localStorage.getItem('mdms.tab')||'games')}catch(e){showTab('games')}
-if(!window.MDMS_WEB)setInterval(()=>fetch('/api/ping').catch(()=>{}),5000);load();
+try{showTab(localStorage.getItem('genesispak.tab')||'games')}catch(e){showTab('games')}
+if(!window.GPS_WEB)setInterval(()=>fetch('/api/ping').catch(()=>{}),5000);load();
 </script>
 </body>
 </html>

@@ -4,7 +4,7 @@
 * Interface em **abas** (Jogos, Fundo, Textos e cores, Música e sons, Conversor, Cartucho e gerar).
 * Prévia **animada**: fundo rolando e cascata de capas, igual ao menu da ROM (camadas servidas pelo backend, composição em canvas).
 * **Seletor de tamanho do cartucho** (1/2/4/7/15/32 MB ou automático) com verificação do que cabe, preenchimento 0xFF e avisos.
-* Versão **web** (Pyodide + GitHub Pages) e roteador independente do HTTP (`server.Router`, `mdms.webapi`).
+* Versão **web** (Pyodide + GitHub Pages) e roteador independente do HTTP (`server.Router`, `genesispak.webapi`).
 
 
 ## 5
@@ -21,7 +21,7 @@
 ## 6.1 (web: tela de carregamento)
 - Versão web: tela de carregamento bloqueante; o programa só abre depois de baixar o motor, carregar o código e passar num autoteste (imagens, ROM e prévia).
 - Corrigido: a interceptação de `fetch` quebrava os downloads do próprio Pyodide (chamados com objeto URL), travando em "Carregando motor Python".
-- Mensagem de erro com a etapa que falhou e botão "Tentar de novo"; cache-busting de `web.js` e `mdms.zip`.
+- Mensagem de erro com a etapa que falhou e botão "Tentar de novo"; cache-busting de `web.js` e `genesispak.zip`.
 
 ## 6.2 (aba Fundo)
 - 16 padrões prontos (losangos, xadrez, listras, bolinhas, grade, tijolos, ondas, zigue-zague, anéis, estrelas, degradês, esferas) com 2 cores editáveis.
@@ -34,4 +34,4 @@
 - README principal só com a versão online. Notas completas em `releases/README.md`.
 
 ## 6.4
-- Renomeado para **Genesis Pak Studio** (interface, textos, documentação, links do repositório). Pacote interno continua `mdms`.
+- Renomeado para **Genesis Pak Studio** (interface, textos, documentação, links do repositório). Pacote Python interno renomeado de `mdms` para `genesispak` (comando: `python -m genesispak`).

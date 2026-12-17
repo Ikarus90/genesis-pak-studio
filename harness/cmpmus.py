@@ -1,7 +1,7 @@
 import sys,struct,collections
 import os
 sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','app'))
-from mdms import vgmconv
+from genesispak import vgmconv
 def decode(s):
     i=0; tick=0; exp=collections.defaultdict(list)
     while i<len(s):
