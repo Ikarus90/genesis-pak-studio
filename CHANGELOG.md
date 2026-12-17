@@ -35,3 +35,6 @@
 
 ## 6.4
 - Renomeado para **Genesis Pak Studio** (interface, textos, documentação, links do repositório). Pacote Python interno renomeado de `mdms` para `genesispak` (comando: `python -m genesispak`).
+
+## 6.5
+- Novo visual: cabeçalho com resumo, abas com ícones e passo a passo (voltar/próximo), cartões de jogo com número, moldura de TV na prévia, grade de padrões, campos de texto organizados, layout responsivo (prévia no topo no celular) e rodapé.
