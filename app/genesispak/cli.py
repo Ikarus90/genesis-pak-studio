@@ -2,7 +2,7 @@
 import argparse, os, sys
 from PIL import Image
 from . import builder, gfx
-from .project import Project, preset_bytes
+from .project import Project, preset_bytes, preset_label, PRESETS
 
 
 def main(argv=None):
@@ -16,7 +16,7 @@ def main(argv=None):
     ap.add_argument('--bg-size', type=int, default=32); ap.add_argument('--bg-dim', type=float, default=0.0)
     ap.add_argument('--no-bg', action='store_true')
     ap.add_argument('--cart-mb', default='auto', choices=['auto'] + [str(x[0]) for x in builder.CART_SIZES], help='tamanho do cartucho em MB (auto = só o necessário)')
-    ap.add_argument('--music', help='.vgm/.vgz (ou "none")'); ap.add_argument('--sfx-move'); ap.add_argument('--sfx-confirm')
+    ap.add_argument('--music', help='.vgm/.vgz, "none" ou um som pronto: ' + ', '.join(i for i, f, l in PRESETS['music'])); ap.add_argument('--sfx-move'); ap.add_argument('--sfx-confirm')
     ap.add_argument('--title'); ap.add_argument('--press'); ap.add_argument('--footer')
     ap.add_argument('--spec', action='store_true', help='mostra o formato exigido para capas e fundo')
     a = ap.parse_args(argv)
@@ -35,6 +35,7 @@ def main(argv=None):
         P.bg_mode = 'custom'; P.bg.update(image=Image.open(a.bg), mode=a.bg_mode, size=a.bg_size, dim=a.bg_dim)
     for k, v in (('music', a.music), ('move', a.sfx_move), ('confirm', a.sfx_confirm)):
         if v == 'none': P.audio[k]['source'] = 'none'
+        elif v and preset_label(k, v): P.audio[k].update(source=v, name=preset_label(k, v))
         elif v: P.audio[k].update(source='custom', data=open(v, 'rb').read(), name=os.path.basename(v))
     for k in ('title', 'press', 'footer'):
         if getattr(a, k): P.text[k] = getattr(a, k)

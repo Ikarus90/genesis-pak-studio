@@ -3,6 +3,9 @@
 **Use a versão online:** https://ikarus90.github.io/genesis-pak-studio/ — sempre a mais recente, sem instalar nada.
 Seus jogos e imagens ficam no seu computador; nada é enviado a nenhum servidor.
 
+## 6.6 — sons prontos
+- 4 músicas originais, 3 sons de mover e 3 de confirmar (estilo de menu do 6-Pak, sem material da Sega).
+
 ## Novo nome: Genesis Pak Studio
 O programa e o repositório agora se chamam **Genesis Pak Studio** (antes MDMS). O endereço da versão online é https://ikarus90.github.io/genesis-pak-studio/ . O pacote Python passou de `mdms` para `genesispak` (`python -m genesispak`). Os arquivos antigos em `linux-v6/` e `windows/` mantêm o nome MDMS (arquivo).
 

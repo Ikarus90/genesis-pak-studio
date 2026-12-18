@@ -112,11 +112,11 @@ footer{max-width:1500px;margin:0 auto;padding:6px 24px 30px;color:var(--mut);fon
 footer a{color:var(--acc)}
 @media(max-width:720px){header small{display:none}header{padding:12px 14px}.hsum{display:none}.tabbar{margin:0 10px 6px}.tabbar button span.tx{display:none}.tabbar button.on span.tx{display:inline}main{padding:12px 10px 24px}.card{padding:16px 14px}}
 </style>
-<script>window.GPS_VER="1797540083"</script>
-<script src="web.js?v=1797540083"></script>
+<script>window.GPS_VER="1797584610"</script>
+<script src="web.js?v=1797584610"></script>
 </head>
 <body>
-<div style="background:#1c2330;color:#cfd6e4;font:13px system-ui,sans-serif;padding:6px 14px;text-align:center">Versão no navegador: seus jogos e imagens ficam no seu computador, nada é enviado a nenhum servidor. <a style="color:#8fb4ff" href="https://github.com/Ikarus90/genesis-pak-studio">código-fonte</a> · versão 1797540083</div>
+<div style="background:#1c2330;color:#cfd6e4;font:13px system-ui,sans-serif;padding:6px 14px;text-align:center">Versão no navegador: seus jogos e imagens ficam no seu computador, nada é enviado a nenhum servidor. <a style="color:#8fb4ff" href="https://github.com/Ikarus90/genesis-pak-studio">código-fonte</a> · versão 1797584610</div>
 <header>
   <div class="logo"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 3v5h8V3M8 14h8M8 17h5"/></svg></div>
   <div><h1>Genesis Pak <span>Studio</span></h1><small>Crie uma ROM multi-jogos para Mega Drive / Genesis, com menu, capas e música</small></div>
@@ -182,7 +182,7 @@ footer a{color:var(--acc)}
 
   <section class="card pane" data-pane="audio"><span class="step">Passo 4 de 5</span><h2>Música e sons</h2><p class="lead">Defina a música do menu e os sons de mover e confirmar (arquivos .vgm).</p>
     <div id="audio"></div>
-    <div class="mut">Formato: <b>.vgm / .vgz</b> (VGM do Mega Drive: YM2612 + SN76489). A música toca em loop no menu; o som de mover toca a cada troca de jogo e o de confirmar ao iniciar. Os "estilo 6-Pak" vêm da análise da ROM 6-Pak (direitos da Sega) — troque por VGMs seus se for distribuir.</div>
+    <div class="mut">Formato: <b>.vgm / .vgz</b> (VGM do Mega Drive: YM2612 + SN76489). A música toca em loop no menu; o som de mover toca a cada troca de jogo e o de confirmar ao iniciar. Os sons "prontos" são <b>composições originais</b> do projeto (livres, licença MIT), inspiradas no estilo de menu do 6-Pak; para criar outros, use <code>app/tools/makesound.py</code> ou qualquer VGM do Mega Drive.</div>
   <div class="pager"><button data-go="text">← Textos e cores</button><button class="pri" data-go="build">Gerar →</button></div>
   </section>
 
@@ -269,7 +269,8 @@ function render(){
   const a=$('#audio'); a.innerHTML='';
   const names={music:'Música do menu',move:'Som ao mover',confirm:'Som ao confirmar'};
   for(const k of ['music','move','confirm']){const v=S.audio[k]; const d=document.createElement('div'); d.className='row';
-    d.innerHTML=`<b style="width:140px">${names[k]}</b><select data-asrc="${k}"><option value="preset">${S.presets[k]}</option><option value="custom">Meu arquivo VGM</option><option value="none">Nenhum</option></select>
+    const opts=S.presets[k].map(p=>`<option value="${p.id}">${p.label}</option>`).join('');
+    d.innerHTML=`<b style="width:150px">${names[k]}</b><select data-asrc="${k}" class="grow">${opts}<option value="custom">Meu arquivo VGM…</option><option value="none">Nenhum</option></select>
     <button class="sm" data-aup="${k}">escolher .vgm…</button>${k=='music'?`<label><input type="checkbox" data-aloop="1" ${v.loop?'checked':''}> repetir</label>`:''}
     <span class="mut">${v.source=='custom'?v.name:''}</span>`; a.appendChild(d); d.querySelector('select').value=v.source;}
   document.querySelectorAll('img[data-src]').forEach(im=>setImg(im,im.dataset.src));renderCart();PV.refresh();$('#gcnt').textContent=S.games.length;hsum();

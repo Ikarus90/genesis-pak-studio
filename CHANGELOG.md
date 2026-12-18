@@ -38,3 +38,6 @@
 
 ## 6.5
 - Novo visual: cabeçalho com resumo, abas com ícones e passo a passo (voltar/próximo), cartões de jogo com número, moldura de TV na prévia, grade de padrões, campos de texto organizados, layout responsivo (prévia no topo no celular) e rodapé.
+
+## 6.6
+- Sons prontos originais: 4 músicas de fundo (Pista Neon, Fliperama, Praia 16 bits, Chefão), 3 sons de mover e 3 de confirmar, gerados por `app/tools/makesound.py`. Seleção na aba Música e sons e na CLI.

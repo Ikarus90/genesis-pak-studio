@@ -16,7 +16,7 @@ fundo animado, capas de 80×80 por jogo, música de menu, som de mover/confirmar
 | **Capas** | **80×80 px**, 15 cores + transparente (paleta de 9 bits). Aceita PNG/JPG/BMP/GIF/WebP de qualquer tamanho (cortar / caber / esticar, dither opcional). Sem capa, gera uma capa provisória com o nome. |
 | **Fundo** | *Padrão repetido* (8/16/32/64 px) com **16 padrões prontos** de 2 cores editáveis, ou a sua imagem; **rolagem** parada, lateral, subindo, descendo ou diagonal, com velocidade ajustável; *dither* opcional; ou *tela inteira* 320×224 (12 cores, até 848 tiles únicos, “Escurecer” para legibilidade) ou nenhum. |
 | **Textos e cores** | Título, “PRESS START”, linhas de ajuda, rodapé; 5 cores (texto, destaque, 2 de pulso, sombra). |
-| **Música e sons** | VGM/VGZ (YM2612 + SN76489) tocados por um player 68000 no próprio menu, sem driver Z80. Música com loop, som de mover e de confirmar (silenciam só os canais FM5/FM6 da música enquanto tocam). PAL corrigido. |
+| **Música e sons** | VGM/VGZ (YM2612 + SN76489) tocados por um player 68000 no próprio menu, sem driver Z80. **4 músicas e 6 efeitos prontos**, originais do projeto (ou use os seus VGM). Música com loop; os efeitos usam só os canais FM5/FM6. PAL corrigido. |
 | **Animação** | Ao trocar de jogo, os blocos de capa saem e entram **em cascata** (um por vez, 1 coluna de tiles por quadro), como no 6-Pak. |
 | **Conversor de imagens** | Mostra como a imagem ficará no Mega Drive, permite **salvar o PNG em uma pasta** e **aplicar direto** como capa de um jogo escolhido ou como fundo do menu, sem salvar no computador. |
 | **Pré-visualização** | Prévia **animada** na própria interface: fundo rolando e a cascata de capas ao trocar de jogo (setas do teclado ou botões), refletindo as opções escolhidas. |

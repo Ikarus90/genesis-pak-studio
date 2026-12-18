@@ -4,7 +4,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
 from PIL import Image
 from . import builder, gfx, vgmconv, preview, patterns
-from .project import Project, PRESETS
+from .project import Project, PRESETS, preset_label
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 P = Project()
@@ -44,7 +44,7 @@ def state():
     a = {k: dict(source=v['source'], name=v['name'], loop=v.get('loop', True)) for k, v in P.audio.items()}
     return dict(games=gl, blocks_used=P.blocks_used(), blocks_max=cart_info()['blocks_max'], cart=cart_info(), bg_ver=BG_VER[0], text=P.text, colors=P.colors,
                 bg_mode=P.bg_mode, bg={k: v for k, v in P.bg.items() if k != 'image'}, bg_has_image=P.bg.get('image') is not None, patterns=[dict(id=k, label=v[0], c1='#%02x%02x%02x' % v[1], c2='#%02x%02x%02x' % v[2]) for k, v in patterns.PATTERNS.items()],
-                audio=a, mirror_small=P.mirror_small, presets={k: v[1] for k, v in PRESETS.items()},
+                audio=a, mirror_small=P.mirror_small, presets={k: [dict(id=i, label=l) for i, f, l in v] for k, v in PRESETS.items()},
                 spec=dict(cover_w=gfx.COVER_W, cover_h=gfx.COVER_H, cover_colors=15, screen_w=gfx.SCREEN_W, screen_h=gfx.SCREEN_H,
                           bg_colors=gfx.BG_COLORS, bg_max_tiles=gfx.BG_MAX_TILES, formats=list(IMG_EXT),
                           cover_bytes=gfx.COVER_TILES * 32 + 32),
@@ -112,7 +112,9 @@ class Router:
                     a['data'] = data; a['name'] = q.get('filename', 'custom.vgm')
                     a['info'] = dict(seconds=round(r['seconds'], 1), bytes=len(r['stream']), warnings=r['warnings'])
                 elif a['data'] is None: raise ValueError('envie um arquivo .vgm/.vgz')
-            elif src == 'preset': a['name'] = PRESETS[k][1]
+            elif src == 'none': pass
+            elif preset_label(k, src): a['name'] = preset_label(k, src)
+            else: raise ValueError('som desconhecido')
             a['source'] = src
             if 'loop' in q: a['loop'] = q['loop'] == '1'
             return self._send(200, state())
