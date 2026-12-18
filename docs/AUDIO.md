@@ -21,3 +21,9 @@ então nunca cortam a música.
 Edite as melodias/acordes em `app/tools/makesound.py` e rode `python3 app/tools/makesound.py`, ou use qualquer VGM do Mega Drive.
 
 Limites: PCM/DAC é ignorado; música até ~64 KB testada; o loop é do início (ou do ponto de loop do VGM).
+
+## Mini player (pré-escuta)
+Na aba **Música e sons** há um player que toca a música e os efeitos escolhidos, com barra de progresso, volume e repetição.
+Ele usa um emulador simplificado de YM2612 + SN76489 escrito em JavaScript (renderiza o VGM em um buffer de áudio no navegador), então
+funciona no site e no programa local, sem enviar nada para servidor. É uma aproximação: o timbre no Mega Drive real pode diferir um pouco.
+Na prévia, marque "tocar os sons ao navegar" para ouvir o som de mover ao trocar de jogo e o de confirmar com Enter.

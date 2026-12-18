@@ -4,7 +4,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
 from PIL import Image
 from . import builder, gfx, vgmconv, preview, patterns
-from .project import Project, PRESETS, preset_label
+from .project import Project, PRESETS, preset_label, preset_bytes
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 P = Project()
@@ -41,7 +41,7 @@ def state():
         gl.append(dict(id=g['id'], name=g['name'], filename=g['filename'], size=g['size'], blocks=g['blocks'],
                        notes=g['notes'], has_cover=bool(g['cover'] and g['cover'].get('image') is not None),
                        cover_mode=(g['cover'] or {}).get('mode', 'crop'), cover_dither=(g['cover'] or {}).get('dither', False)))
-    a = {k: dict(source=v['source'], name=v['name'], loop=v.get('loop', True)) for k, v in P.audio.items()}
+    a = {k: dict(source=v['source'], name=v['name'], loop=v.get('loop', True), ver=v.get('ver', 0)) for k, v in P.audio.items()}
     return dict(games=gl, blocks_used=P.blocks_used(), blocks_max=cart_info()['blocks_max'], cart=cart_info(), bg_ver=BG_VER[0], text=P.text, colors=P.colors,
                 bg_mode=P.bg_mode, bg={k: v for k, v in P.bg.items() if k != 'image'}, bg_has_image=P.bg.get('image') is not None, patterns=[dict(id=k, label=v[0], c1='#%02x%02x%02x' % v[1], c2='#%02x%02x%02x' % v[2]) for k, v in patterns.PATTERNS.items()],
                 audio=a, mirror_small=P.mirror_small, presets={k: [dict(id=i, label=l) for i, f, l in v] for k, v in PRESETS.items()},
@@ -103,8 +103,15 @@ class Router:
             if 'dither' in q: b['dither'] = q['dither'] == '1'
             if 'bg_mode' in q: P.bg_mode = q['bg_mode']
             return self._send(200, state())
+        if parts[:2] == ['api', 'audio'] and len(parts) == 3 and m == 'GET' and parts[2].endswith('.vgm'):
+            k = parts[2][:-4]; a = P.audio[k]
+            data = a['data'] if a['source'] == 'custom' else preset_bytes(k, a['source']) if a['source'] != 'none' else None
+            if not data: raise ValueError('sem áudio')
+            if data[:2] == b'\x1f\x8b':
+                import gzip; data = gzip.decompress(data)
+            return self._send(200, data, 'application/octet-stream')
         if parts[:2] == ['api', 'audio'] and len(parts) == 3 and m == 'POST':
-            k = parts[2]; a = P.audio[k]; src = q.get('source', a['source'])
+            k = parts[2]; a = P.audio[k]; src = q.get('source', a['source']); a['ver'] = a.get('ver', 0) + 1
             if src == 'custom':
                 data = self._body()
                 if data:

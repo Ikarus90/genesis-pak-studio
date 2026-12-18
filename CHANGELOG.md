@@ -41,3 +41,6 @@
 
 ## 6.6
 - Sons prontos originais: 4 músicas de fundo (Pista Neon, Fliperama, Praia 16 bits, Chefão), 3 sons de mover e 3 de confirmar, gerados por `app/tools/makesound.py`. Seleção na aba Música e sons e na CLI.
+
+## 6.7
+- Mini player na aba Música e sons (emulador YM2612/PSG em JavaScript): ouvir música e efeitos, progresso, volume, repetição; sons opcionais na prévia ao navegar.
