@@ -9,9 +9,11 @@ Composições feitas para este projeto, inspiradas no estilo de menu do 6-Pak (n
 
 | Tipo | Opções |
 |---|---|
-| Música do menu (loop ~26–37 s) | **Pista Neon** (animada), **Fliperama** (rápida, tom menor), **Praia 16 bits** (calma), **Chefão** (tensa) |
-| Som de mover | **Blip duplo**, **Tique agudo**, **Deslize** |
-| Som de confirmar | **Arpejo de início**, **Moeda**, **Power-up** |
+| Música do menu (loop ~24–37 s) | **Pista Neon** (animada), **Fliperama** (rápida, tom menor), **Praia 16 bits** (calma), **Chefão** (tensa); *metalizadas:* **Aço Forjado** (riff pesado), **Engrenagens** (industrial), **Cromo** (metal rápido) |
+| Som de mover | **Blip duplo**, **Tique agudo**, **Deslize**; *metalizados:* **Clang metálico**, **Tilintar de aço**, **Laser metálico** |
+| Som de confirmar | **Arpejo de início**, **Moeda**, **Power-up**; *metalizados:* **Forja** (martelada), **Lâmina** (shing), **Trovão metálico** |
+
+A sonoridade "metalizada" vem de FM com feedback máximo e razões inarmônicas entre operadores (mul 3, 5, 7), que geram harmônicos duros e de timbre metálico; as músicas metal ainda usam o PSG para dobrar a quinta do acorde, como uma guitarra de power chord.
 
 CLI: `--music chefao`, `--sfx-move swoosh`, `--sfx-confirm power` (ou um caminho .vgm, ou `none`).
 As músicas usam FM1–FM4 + PSG (com bateria no canal de ruído); os efeitos usam só FM5/FM6, que o player reserva para eles,

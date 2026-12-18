@@ -3,6 +3,9 @@
 **Use a versão online:** https://ikarus90.github.io/genesis-pak-studio/ — sempre a mais recente, sem instalar nada.
 Seus jogos e imagens ficam no seu computador; nada é enviado a nenhum servidor.
 
+## 6.8 — sons metalizados
+- 3 músicas novas (Aço Forjado, Engrenagens, Cromo) e 6 efeitos (Clang metálico, Tilintar de aço, Laser metálico, Forja, Lâmina, Trovão metálico), com timbres de FM duros e inarmônicos.
+
 ## 6.7 — mini player
 - Pré-escuta da música e dos efeitos no próprio site (emulador simplificado de YM2612/PSG), com progresso, volume e repetição; sons opcionais ao navegar na prévia.
 

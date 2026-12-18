@@ -44,3 +44,6 @@
 
 ## 6.7
 - Mini player na aba Música e sons (emulador YM2612/PSG em JavaScript): ouvir música e efeitos, progresso, volume, repetição; sons opcionais na prévia ao navegar.
+
+## 6.8
+- Sons "metalizados": 3 músicas (Aço Forjado, Engrenagens, Cromo) e 6 efeitos (Clang, Tilintar de aço, Laser, Forja, Lâmina, Trovão).

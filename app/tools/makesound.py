@@ -27,6 +27,15 @@ PATCH = {
     'pluck': dict(alg=5, fb=5, ops=[(1, 24, 31, 18, 0, 6, 10), (1, 12, 31, 20, 0, 5, 10), (2, 22, 31, 20, 0, 5, 10), (1, 16, 31, 22, 0, 5, 10)]),
     'sweep': dict(alg=5, fb=6, ops=[(1, 20, 31, 3, 0, 2, 6), (1, 10, 31, 3, 0, 2, 6), (2, 16, 31, 3, 0, 2, 6), (1, 12, 31, 3, 0, 2, 6)]),
 }
+PATCH.update({
+    # "metalizados": feedback alto, razões inarmônicas (mul 3/5/7) e ataque duro
+    'mlead': dict(alg=4, fb=7, ops=[(1, 22, 31, 4, 0, 2, 7), (1, 8, 31, 3, 0, 1, 7), (3, 34, 31, 6, 0, 3, 7), (1, 14, 31, 3, 0, 1, 7)]),
+    'mbass': dict(alg=0, fb=7, ops=[(1, 28, 31, 12, 0, 5, 9), (1, 24, 31, 10, 0, 4, 9), (2, 18, 31, 10, 0, 4, 9), (1, 6, 31, 8, 0, 3, 9)]),
+    'marp':  dict(alg=5, fb=6, ops=[(1, 30, 31, 16, 0, 5, 9), (1, 22, 31, 15, 0, 5, 9), (3, 26, 31, 15, 0, 5, 9), (5, 30, 31, 15, 0, 5, 9)]),
+    'mbell': dict(alg=4, fb=5, ops=[(7, 30, 31, 9, 0, 5, 6), (1, 16, 31, 6, 0, 3, 6), (5, 44, 31, 9, 0, 4, 6), (1, 22, 31, 6, 0, 3, 6)]),
+    'clang': dict(alg=4, fb=7, ops=[(7, 18, 31, 14, 0, 8, 7), (1, 6, 31, 11, 0, 6, 7), (5, 24, 31, 15, 0, 9, 7), (3, 12, 31, 12, 0, 7, 7)]),
+    'shing': dict(alg=5, fb=7, ops=[(1, 16, 31, 5, 0, 3, 6), (1, 8, 31, 5, 0, 3, 6), (3, 14, 31, 5, 0, 3, 6), (5, 18, 31, 5, 0, 3, 6)]),
+})
 OPOFF = [0, 8, 4, 12]
 
 
@@ -142,9 +151,10 @@ def bar_notes(s):
     return out
 
 
-def compose(name, bpm, prog, melody, bass_style, drums, title):
+def compose(name, bpm, prog, melody, bass_style, drums, title, patches=None, power=False):
     v = Vgm(); step = 60.0 / bpm / 4
-    v.setup_fm({0: 'lead', 1: 'bass', 2: 'arp', 3: 'bell'})
+    pt = patches or dict(lead='lead', bass='bass', arp='arp', bell='bell')
+    v.setup_fm({0: pt['lead'], 1: pt['bass'], 2: pt['arp'], 3: pt['bell']})
     start = 0.15                                           # setup finishes before the loop point
     bars = len(prog)
     for rep in range(2):
@@ -174,6 +184,8 @@ def compose(name, bpm, prog, melody, bass_style, drums, title):
                 pat = [0, 0, 12, 0, 0, 0, 12, 0, 0, 0, 12, 7, 0, 12, 7, 12]
                 for i, off in enumerate(pat):
                     v.fm_note(t0 + i * step, step, 1, bm + off, 0.6)
+                    if power and off == 0:           # "guitarra": quinta do acorde no PSG junto do baixo
+                        v.psg_tone(t0 + i * step, 1, hz(bm + 19), 8); v.psg_att(t0 + i * step + step * 0.7, 1, 15)
             # arpeggio on FM3
             seq = ch + [ch[0] + 12]
             for i in range(16):
@@ -216,11 +228,32 @@ TUNES = {
         'D6:6 C6:2 A5:4 F5:4', 'D6:6 C6:2 Bb5:4 F5:4', 'E6:6 D6:2 C6:4 G5:4', 'A5:4 C#6:4 E6:4 A5:4']),
 }
 
+METAL = dict(lead='mlead', bass='mbass', arp='marp', bell='mbell')
+TUNES.update({
+ 'aco_forjado': dict(bpm=140, bass='drive', drums='rock', patches=METAL, power=True,
+   prog=[('E3', 'm'), ('C3', 'M'), ('D3', 'M'), ('E3', 'm'), ('E3', 'm'), ('G3', 'M'), ('D3', 'M'), ('B2', 'M')],
+   mel=['E5:3 E5:1 G5:2 B5:2 E6:4 B5:4', 'C5:3 C5:1 E5:2 G5:2 C6:4 G5:4', 'D5:3 D5:1 F#5:2 A5:2 D6:4 A5:4', 'B5:2 G5:2 E5:4 G5:2 B5:2 E6:4',
+        'E6:6 D6:2 B5:4 G5:4', 'D6:6 B5:2 G5:4 D5:4', 'A5:2 F#5:2 D5:2 F#5:2 A5:4 D6:4', 'D#6:4 F#6:4 B5:4 F#5:4']),
+ 'engrenagens': dict(bpm=124, bass='eighth', drums='rock', patches=METAL, power=False,
+   prog=[('A3', 'm'), ('A3', 'm'), ('F3', 'M'), ('E3', 'M'), ('A3', 'm'), ('D3', 'm'), ('F3', 'M'), ('E3', 'M')],
+   mel=['A5:2 -:2 A5:2 C6:2 E6:4 -:4', 'A5:2 -:2 A5:2 C6:2 B5:4 G#5:4', 'F5:2 -:2 F5:2 A5:2 C6:4 A5:4', 'E5:2 -:2 G#5:2 B5:2 E6:4 B5:4',
+        'C6:4 B5:2 A5:2 E6:8', 'D6:4 C6:2 A5:2 F5:8', 'A5:4 C6:4 F6:4 C6:4', 'B5:4 G#5:4 E5:8']),
+ 'cromo': dict(bpm=160, bass='drive', drums='boss', patches=METAL, power=True,
+   prog=[('C#3', 'm'), ('A2', 'M'), ('E3', 'M'), ('B2', 'M'), ('C#3', 'm'), ('A2', 'M'), ('B2', 'M'), ('G#2', 'M')],
+   mel=['C#6:3 C#6:1 E6:2 G#5:2 C#6:4 G#5:4', 'A5:3 A5:1 C#6:2 E6:2 A5:4 E5:4', 'G#5:3 G#5:1 B5:2 E6:2 G#6:4 E6:4', 'F#5:3 F#5:1 B5:2 D#6:2 F#6:4 D#6:4',
+        'E6:4 C#6:4 G#5:4 C#6:4', 'C#6:4 A5:4 E6:4 C#6:4', 'D#6:4 F#6:4 B6:4 F#6:4', 'D#6:4 G#5:4 B5:4 D#6:4']),
+})
+
 
 # ---------------------------------------------------------------- effects (FM5/FM6 only)
+METAL_SFX = ('clang', 'tink', 'laser', 'forja', 'lamina')
+
+
 def sfx(kind):
     v = Vgm(); v.ym(0, 0, 0x2B, 0)
-    v.fm_patch(0, 4, 'pluck'); v.fm_patch(0, 5, 'sweep'); v.key(0, 4, False); v.key(0, 5, False)
+    p4, p5 = ('clang', 'shing') if kind in METAL_SFX else ('pluck', 'sweep')
+    if kind == 'trovao': p5 = 'mbass'
+    v.fm_patch(0, 4, p4); v.fm_patch(0, 5, p5); v.key(0, 4, False); v.key(0, 5, False)
     t = 0.03
     if kind == 'blip':      v.fm_note(t, 0.06, 4, midi('E6'), 0.8); v.fm_note(t + 0.06, 0.07, 4, midi('A6'), 0.8); end = 0.2
     elif kind == 'tick':    v.fm_note(t, 0.05, 4, midi('C7'), 0.6); end = 0.14
@@ -229,6 +262,14 @@ def sfx(kind):
         for i, n in enumerate(('C5', 'E5', 'G5', 'C6')): v.fm_note(t + i * 0.065, 0.065, 4, midi(n), 0.9)
         v.fm_note(t + 0.26, 0.4, 4, midi('C6'), 1.0); v.fm_note(t + 0.26, 0.4, 5, midi('E6'), 1.0); end = 0.75
     elif kind == 'moeda':   v.fm_note(t, 0.08, 4, midi('B5'), 0.9); v.fm_note(t + 0.08, 0.4, 4, midi('E6'), 1.0); end = 0.6
+    elif kind == 'clang':   v.fm_note(t, 0.16, 4, midi('D6'), 0.9); v.fm_note(t + 0.01, 0.12, 5, midi('G#6'), 0.9); end = 0.3
+    elif kind == 'tink':    v.fm_note(t, 0.07, 4, midi('G7'), 0.8); end = 0.18
+    elif kind == 'laser':   v.fm_slide(t, 0.16, 5, 2600, 420, 0.04); end = 0.28
+    elif kind == 'forja':
+        v.fm_note(t, 0.18, 4, midi('C4'), 0.9); v.fm_note(t + 0.01, 0.15, 5, midi('F#5'), 0.9)
+        v.fm_note(t + 0.15, 0.5, 4, midi('G5'), 1.0); v.fm_note(t + 0.15, 0.5, 5, midi('C#6'), 1.0); end = 0.85
+    elif kind == 'lamina':  v.fm_slide(t, 0.22, 5, 700, 3200, 0.03); v.fm_note(t + 0.24, 0.5, 4, midi('E6'), 1.0); end = 0.85
+    elif kind == 'trovao':  v.fm_note(t, 0.5, 5, midi('C2'), 1.0); v.fm_note(t + 0.02, 0.2, 4, midi('G#4'), 0.9); v.fm_note(t + 0.22, 0.45, 4, midi('C6'), 1.0); end = 0.85
     elif kind == 'power':   v.fm_slide(t, 0.42, 5, hz(midi('C4')), hz(midi('C6')), 0.05); v.fm_note(t + 0.45, 0.3, 4, midi('G6'), 1.0); end = 0.9
     v.key(end - 0.01, 4, False); v.key(end - 0.01, 5, False)
     return v.render(end)
@@ -237,7 +278,7 @@ def sfx(kind):
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     for k, d in TUNES.items():
-        data = compose(k, d['bpm'], d['prog'], d['mel'], d['bass'], d['drums'], k)
+        data = compose(k, d['bpm'], d['prog'], d['mel'], d['bass'], d['drums'], k, d.get('patches'), d.get('power', False))
         open(os.path.join(OUT, 'musica_%s.vgm' % k), 'wb').write(data); print('musica_%s.vgm' % k, len(data))
-    for k in ('blip', 'tick', 'swoosh', 'start', 'moeda', 'power'):
+    for k in ('blip', 'tick', 'swoosh', 'start', 'moeda', 'power', 'clang', 'tink', 'laser', 'forja', 'lamina', 'trovao'):
         data = sfx(k); open(os.path.join(OUT, 'sfx_%s.vgm' % k), 'wb').write(data); print('sfx_%s.vgm' % k, len(data))

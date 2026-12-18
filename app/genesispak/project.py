@@ -8,9 +8,14 @@ PRESETS = {
     'music': [('pista_neon', 'musica_pista_neon.vgm', 'Pista Neon (animada)'),
               ('fliperama', 'musica_fliperama.vgm', 'Fliperama (rápida, tom menor)'),
               ('praia', 'musica_praia.vgm', 'Praia 16 bits (calma)'),
-              ('chefao', 'musica_chefao.vgm', 'Chefão (tensa)')],
-    'move': [('blip', 'sfx_blip.vgm', 'Blip duplo'), ('tick', 'sfx_tick.vgm', 'Tique agudo'), ('swoosh', 'sfx_swoosh.vgm', 'Deslize')],
-    'confirm': [('start', 'sfx_start.vgm', 'Arpejo de início'), ('moeda', 'sfx_moeda.vgm', 'Moeda'), ('power', 'sfx_power.vgm', 'Power-up')],
+              ('chefao', 'musica_chefao.vgm', 'Chefão (tensa)'),
+              ('aco_forjado', 'musica_aco_forjado.vgm', 'Aço Forjado (metal, riff pesado)'),
+              ('engrenagens', 'musica_engrenagens.vgm', 'Engrenagens (metálica, industrial)'),
+              ('cromo', 'musica_cromo.vgm', 'Cromo (metal rápido)')],
+    'move': [('blip', 'sfx_blip.vgm', 'Blip duplo'), ('tick', 'sfx_tick.vgm', 'Tique agudo'), ('swoosh', 'sfx_swoosh.vgm', 'Deslize'),
+             ('clang', 'sfx_clang.vgm', 'Clang metálico'), ('tink', 'sfx_tink.vgm', 'Tilintar de aço'), ('laser', 'sfx_laser.vgm', 'Laser metálico')],
+    'confirm': [('start', 'sfx_start.vgm', 'Arpejo de início'), ('moeda', 'sfx_moeda.vgm', 'Moeda'), ('power', 'sfx_power.vgm', 'Power-up'),
+                ('forja', 'sfx_forja.vgm', 'Forja (martelada)'), ('lamina', 'sfx_lamina.vgm', 'Lâmina (shing)'), ('trovao', 'sfx_trovao.vgm', 'Trovão metálico')],
 }
 KIND_LABEL = {'music': 'Música do menu', 'move': 'Som de mover', 'confirm': 'Som de confirmar'}
 DEFAULT_PRESET = {k: v[0][0] for k, v in PRESETS.items()}
