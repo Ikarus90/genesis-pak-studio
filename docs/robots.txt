@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ikarus90.github.io/genesis-pak-studio/sitemap.xml

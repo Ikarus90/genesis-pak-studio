@@ -26,4 +26,11 @@ with zipfile.ZipFile(os.path.join(out, 'genesispak.zip'), 'w', zipfile.ZIP_DEFLA
             if f.endswith('.pyc'): continue
             full = os.path.join(d, f); z.write(full, os.path.join('genesispak', os.path.relpath(full, src)))
 open(os.path.join(out, '.nojekyll'), 'w').close()
+# indexacao no Google: arquivo de verificacao do Search Console, robots e sitemap
+import glob
+for f in glob.glob(os.path.join(ROOT, 'web', 'google*.html')):
+    shutil.copy(f, os.path.join(out, os.path.basename(f)))
+SITE = 'https://ikarus90.github.io/genesis-pak-studio/'
+open(os.path.join(out, 'robots.txt'), 'w').write('User-agent: *\nAllow: /\nSitemap: ' + SITE + 'sitemap.xml\n')
+open(os.path.join(out, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>' + SITE + '</loc></url></urlset>\n')
 print('site em', out, '| genesispak.zip', os.path.getsize(os.path.join(out, 'genesispak.zip')), 'bytes')
