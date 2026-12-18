@@ -47,3 +47,6 @@
 
 ## 6.8
 - Sons "metalizados": 3 músicas (Aço Forjado, Engrenagens, Cromo) e 6 efeitos (Clang, Tilintar de aço, Laser, Forja, Lâmina, Trovão).
+
+## 6.9
+- Fundo do site: cidade noturna em pixel art 16 bits (original, gerada por `app/tools/makecity.py`), fixa atrás da página.
