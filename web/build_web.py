@@ -32,5 +32,9 @@ for f in glob.glob(os.path.join(ROOT, 'web', 'google*.html')):
     shutil.copy(f, os.path.join(out, os.path.basename(f)))
 SITE = 'https://ikarus90.github.io/genesis-pak-studio/'
 open(os.path.join(out, 'robots.txt'), 'w').write('User-agent: *\nAllow: /\nSitemap: ' + SITE + 'sitemap.xml\n')
-open(os.path.join(out, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>' + SITE + '</loc></url></urlset>\n')
+open(os.path.join(out, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>' + SITE + '</loc><lastmod>' + time.strftime('%Y-%m-%d') + '</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url></urlset>\n')
+# imagem de compartilhamento 1200x630 (a cidade em pixel art)
+from PIL import Image
+_c = Image.open(os.path.join(ROOT, 'app', 'genesispak', 'static', 'cidade-320x180.png')).convert('RGB').resize((1280, 720), Image.NEAREST)
+_c.crop((40, 45, 1240, 675)).save(os.path.join(out, 'social.png'), optimize=True)
 print('site em', out, '| genesispak.zip', os.path.getsize(os.path.join(out, 'genesispak.zip')), 'bytes')

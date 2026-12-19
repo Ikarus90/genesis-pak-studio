@@ -50,3 +50,6 @@
 
 ## 6.9
 - Fundo do site: cidade noturna em pixel art 16 bits (original, gerada por `app/tools/makecity.py`), fixa atrás da página.
+
+## 6.10
+- SEO: texto "O que é" e perguntas frequentes visíveis, dados estruturados (JSON-LD), og:image 1200x630, sitemap com data, link para o perfil.

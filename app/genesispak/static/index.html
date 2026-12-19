@@ -8,6 +8,10 @@
 <meta property="og:title" content="Genesis Pak Studio - Criador de ROM Multi-Jogos para Mega Drive">
 <meta property="og:description" content="Junte vários jogos em uma única ROM com menu personalizado. Roda no navegador.">
 <meta property="og:type" content="website">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Genesis Pak Studio","url":"https://ikarus90.github.io/genesis-pak-studio/","description":"Criador online de ROM multi-jogos para Mega Drive / Genesis: junte vários jogos em uma única ROM com menu personalizado, capas, fundo animado, música e efeitos. Roda no navegador.","applicationCategory":"GameApplication","operatingSystem":"Qualquer navegador moderno","inLanguage":"pt-BR","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},"license":"https://opensource.org/licenses/MIT","codeRepository":"https://github.com/Ikarus90/genesis-pak-studio","author":{"@type":"Person","name":"Ikarus90","url":"https://github.com/Ikarus90"}}</script>
+<meta property="og:url" content="https://ikarus90.github.io/genesis-pak-studio/"><meta property="og:image" content="https://ikarus90.github.io/genesis-pak-studio/social.png"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Genesis Pak Studio">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Genesis Pak Studio - Criador de ROM Multi-Jogos para Mega Drive"><meta name="twitter:image" content="https://ikarus90.github.io/genesis-pak-studio/social.png">
+<meta name="keywords" content="multi-jogos mega drive, multirom genesis, 6-pak, mega everdrive, criar rom multi jogos, menu para mega drive, ssf mapper">
 <link rel="canonical" href="https://ikarus90.github.io/genesis-pak-studio/">
 <style>[hidden]{display:none!important}
 .web .desktoponly{display:none!important}
@@ -118,6 +122,7 @@ canvas#screen{width:100%;image-rendering:pixelated;border-radius:8px;background:
 .mini .vol{display:flex;align-items:center;gap:6px;color:var(--mut)}.mini .vol input{width:90px}
 .pvsnd{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:10px;font-size:13px;color:var(--mut)}
 /* pager + footer */
+.seo{max-width:1452px;margin:0 24px 16px}@media(min-width:1500px){.seo{margin:0 auto 16px}}.seo p,.seo li{color:var(--mut)}.seo details{margin:6px 0}.seo b{color:var(--fg)}
 .pager{display:flex;justify-content:space-between;gap:10px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
 footer{max-width:1500px;margin:0 auto;padding:6px 24px 30px;color:#b4c3e6;text-shadow:0 1px 3px #000;font-size:12.5px;text-align:center}
 footer a{color:#8fb4ff}
@@ -238,7 +243,19 @@ footer a{color:#8fb4ff}
   </section>
 </div>
 </main>
-<footer>Genesis Pak Studio · seus jogos e imagens ficam no seu computador · não inclui ROMs comerciais · <a href="https://github.com/Ikarus90/genesis-pak-studio" target="_blank" rel="noopener">código-fonte e como contribuir</a></footer>
+<section class="seo card" aria-label="Sobre o Genesis Pak Studio">
+  <h2>O que é o Genesis Pak Studio?</h2>
+  <p>O <b>Genesis Pak Studio</b> é uma ferramenta gratuita e de código aberto que cria uma <b>ROM multi-jogos para Mega Drive / Genesis</b>: você escolhe vários jogos, personaliza o menu (capas, fundo animado, textos, música e efeitos sonoros) e baixa um único arquivo para usar em <b>Mega EverDrive</b>, flashcarts compatíveis com o mapper SSF e emuladores. O menu segue o estilo dos clássicos multicarts, como o <i>6-Pak</i>.</p>
+  <h3>Como funciona</h3>
+  <ol><li>Adicione as suas ROMs na aba <b>Jogos</b>.</li><li>Escolha o fundo, os textos e a música do menu.</li><li>Selecione o tamanho do cartucho (1 a 32 MB) e clique em <b>Gerar ROM</b>.</li></ol>
+  <h3>Perguntas frequentes</h3>
+  <details><summary>Preciso instalar algo?</summary><p>Não. Tudo roda no navegador; seus jogos e imagens ficam no seu computador e nada é enviado a nenhum servidor.</p></details>
+  <details><summary>Quais flashcarts funcionam?</summary><p>A ROM usa o mapper SSF, suportado pelo Mega EverDrive X3/X5/X7/Pro e por vários emuladores (como BlastEm). O limite prático é de cerca de 7 MB no X3/X5 e 15 MB no X7/Pro.</p></details>
+  <details><summary>O site inclui jogos?</summary><p>Não. Você usa as suas próprias ROMs. O projeto não inclui jogos comerciais, BIOS nem áudio da Sega.</p></details>
+  <details><summary>Posso ajudar a melhorar?</summary><p>Sim! O código é livre (licença MIT): <a href="https://github.com/Ikarus90/genesis-pak-studio">github.com/Ikarus90/genesis-pak-studio</a>. Criado por <a href="https://github.com/Ikarus90">Ikarus90</a>.</p></details>
+</section>
+
+<footer>Genesis Pak Studio · seus jogos e imagens ficam no seu computador · não inclui ROMs comerciais · <a href="https://github.com/Ikarus90/genesis-pak-studio" target="_blank" rel="noopener">código-fonte e como contribuir</a> · por <a href="https://github.com/Ikarus90" target="_blank" rel="noopener">Ikarus90</a></footer>
 <script>
 /* ---- Mini player: emulador simplificado de YM2612 + SN76489 que renderiza VGM em um AudioBuffer ---- */
 const GPAudio=(()=>{
