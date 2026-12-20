@@ -10,3 +10,9 @@ python3 mklink.py menu.o menu.bin menu.sym
 python3 hazard.py menu.bin $(python3 -c "import os;print('%x'%os.path.getsize('menu.bin'))") | tail -3
 # guard rails for known LLVM-m68k miscompilations
 if grep -n -E "^\s(s(hi|ls|cc|cs|ne|eq|vc|vs|pl|mi|ge|lt|gt|le))\s|btst\s+%d|subx|addx" menu_fixed.s; then echo "FORBIDDEN instruction pattern (Scc / btst Dn) present - rewrite the C source"; exit 1; fi
+# guard: LLVM m68k spills 16-bit values with a 4-byte movem.l at a 2-mod-4 stack offset (clobbers the next slot)
+python3 - <<'PY'
+import re,sys
+bad=[l for l in open('menu_fixed.s') if (m:=re.search(r'movem\.l\s+%[da]\d,\s*\((\d+),%sp\)',l)) and int(m.group(1))%4==2]
+if bad: print('BAD 4-byte spill at offset 2 mod 4:',*bad,sep='\n'); sys.exit(1)
+PY

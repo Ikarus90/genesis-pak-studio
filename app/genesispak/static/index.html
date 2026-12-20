@@ -490,7 +490,7 @@ function renderBg(){
   $('#bgtype').value=S.bg.mode;$('#bgsize').value=S.bg.size;$('#bgfit').value=S.bg.fit;
   const dp=Math.round(S.bg.dim*100);$('#dim').value=dp;$('#dimv').textContent=dp;
   const sx=S.bg.scroll_x,sy=S.bg.scroll_y,v=Math.max(Math.abs(sx),Math.abs(sy));
-  $('#bgdir').value=(Math.sign(sx))+','+(Math.sign(sy)); $('#bgspd').value=v||$('#bgspd').value||6; $('#spdv').textContent=$('#bgspd').value;
+  $('#bgdir').value=(-Math.sign(sx)||0)+','+(Math.sign(sy)); $('#bgspd').value=v||$('#bgspd').value||6; $('#spdv').textContent=$('#bgspd').value;
   $('#bgdither').checked=S.bg.dither;
   const pd=(S.patterns||[]).find(p=>p.id==S.bg.preset)||{c1:'#000000',c2:'#ffffff'};
   $('#bgc1').value=S.bg.c1||pd.c1;$('#bgc2').value=S.bg.c2||pd.c2;$('#bgc1').dataset.set=S.bg.c1?'1':'';$('#bgc2').dataset.set=S.bg.c2?'1':'';
@@ -499,7 +499,7 @@ function renderBg(){
     g.innerHTML=(S.patterns||[]).map(p=>`<button class="pat" data-pat="${p.id}" title="${p.label}"><img data-psrc="/api/img/pattern/${p.id}.png?c1=${encodeURIComponent(S.bg.c1||'')}&c2=${encodeURIComponent(S.bg.c2||'')}" width="48" height="48" alt=""><span>${p.label}</span></button>`).join('')}
   g.querySelectorAll('img[data-psrc]').forEach(im=>{if(!im.src)setImg(im,im.dataset.psrc)});
   g.querySelectorAll('.pat').forEach(b=>b.classList.toggle('on',b.dataset.pat==S.bg.preset))}
-function bgdirq(){const [dx,dy]=$('#bgdir').value.split(',').map(Number),v=+$('#bgspd').value;return `scroll_x=${dx*v}&scroll_y=${dy*v}`}
+function bgdirq(){const [dx,dy]=$('#bgdir').value.split(',').map(Number),v=+$('#bgspd').value;return `scroll_x=${-dx*v}&scroll_y=${dy*v}`}
 function bgq(){return `mode=${$('#bgtype').value}&size=${$('#bgsize').value}&fit=${$('#bgfit').value}&dim=${$('#dim').value/100}&${bgdirq()}&dither=${$('#bgdither').checked?1:0}&c1=${encodeURIComponent($('#bgc1').dataset.set?$('#bgc1').value:'')}&c2=${encodeURIComponent($('#bgc2').dataset.set?$('#bgc2').value:'')}`}
 function renderCart(){
   const c=S.cart, sel=$('#cartsel'), fit=mb=>c.fits.includes(mb);

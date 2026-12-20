@@ -1,5 +1,9 @@
 # Changelog
 
+## 6.11 (correção da rolagem do fundo)
+* **ROM:** a rolagem vertical (e portanto as diagonais) não funcionava no cartucho. O compilador (LLVM m68k) salvava uma variável de 16 bits com um `movem.l` de 4 bytes e sobrescrevia o ponteiro de `scroll_y` no laço do menu. A rolagem e o pulso de cor agora ficam em funções próprias, e o `menu/build.sh` falha se esse padrão de spill reaparecer.
+* **Interface/prévia:** as direções horizontais estavam invertidas (esquerda ia para a direita, e as diagonais saíam trocadas). Agora ← → ↖ ↗ ↙ ↘ ↑ ↓ correspondem ao movimento real, na prévia e na ROM.
+
 ## 6 (web + abas)
 * Interface em **abas** (Jogos, Fundo, Textos e cores, Música e sons, Conversor, Cartucho e gerar).
 * Prévia **animada**: fundo rolando e cascata de capas, igual ao menu da ROM (camadas servidas pelo backend, composição em canvas).

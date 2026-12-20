@@ -129,11 +129,11 @@ footer{max-width:1500px;margin:0 auto;padding:6px 24px 30px;color:#b4c3e6;text-s
 footer a{color:#8fb4ff}
 @media(max-width:720px){header small{display:none}header{padding:12px 14px}.hsum{display:none}.tabbar{margin:0 10px 6px}.tabbar button span.tx{display:none}.tabbar button.on span.tx{display:inline}main{padding:12px 10px 24px}.card{padding:16px 14px}}
 </style>
-<script>window.GPS_VER="1797644738"</script>
-<script src="web.js?v=1797644738"></script>
+<script>window.GPS_VER="1797781623"</script>
+<script src="web.js?v=1797781623"></script>
 </head>
 <body>
-<div style="background:#1c2330;color:#cfd6e4;font:13px system-ui,sans-serif;padding:6px 14px;text-align:center">Versão no navegador: seus jogos e imagens ficam no seu computador, nada é enviado a nenhum servidor. <a style="color:#8fb4ff" href="https://github.com/Ikarus90/genesis-pak-studio">código-fonte</a> · versão 1797644738</div>
+<div style="background:#1c2330;color:#cfd6e4;font:13px system-ui,sans-serif;padding:6px 14px;text-align:center">Versão no navegador: seus jogos e imagens ficam no seu computador, nada é enviado a nenhum servidor. <a style="color:#8fb4ff" href="https://github.com/Ikarus90/genesis-pak-studio">código-fonte</a> · versão 1797781623</div>
 <header>
   <div class="logo"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 3v5h8V3M8 14h8M8 17h5"/></svg></div>
   <div><h1>Genesis Pak <span>Studio</span></h1><small>Crie uma ROM multi-jogos para Mega Drive / Genesis, com menu, capas e música</small></div>
@@ -494,7 +494,7 @@ function renderBg(){
   $('#bgtype').value=S.bg.mode;$('#bgsize').value=S.bg.size;$('#bgfit').value=S.bg.fit;
   const dp=Math.round(S.bg.dim*100);$('#dim').value=dp;$('#dimv').textContent=dp;
   const sx=S.bg.scroll_x,sy=S.bg.scroll_y,v=Math.max(Math.abs(sx),Math.abs(sy));
-  $('#bgdir').value=(Math.sign(sx))+','+(Math.sign(sy)); $('#bgspd').value=v||$('#bgspd').value||6; $('#spdv').textContent=$('#bgspd').value;
+  $('#bgdir').value=(-Math.sign(sx)||0)+','+(Math.sign(sy)); $('#bgspd').value=v||$('#bgspd').value||6; $('#spdv').textContent=$('#bgspd').value;
   $('#bgdither').checked=S.bg.dither;
   const pd=(S.patterns||[]).find(p=>p.id==S.bg.preset)||{c1:'#000000',c2:'#ffffff'};
   $('#bgc1').value=S.bg.c1||pd.c1;$('#bgc2').value=S.bg.c2||pd.c2;$('#bgc1').dataset.set=S.bg.c1?'1':'';$('#bgc2').dataset.set=S.bg.c2?'1':'';
@@ -503,7 +503,7 @@ function renderBg(){
     g.innerHTML=(S.patterns||[]).map(p=>`<button class="pat" data-pat="${p.id}" title="${p.label}"><img data-psrc="/api/img/pattern/${p.id}.png?c1=${encodeURIComponent(S.bg.c1||'')}&c2=${encodeURIComponent(S.bg.c2||'')}" width="48" height="48" alt=""><span>${p.label}</span></button>`).join('')}
   g.querySelectorAll('img[data-psrc]').forEach(im=>{if(!im.src)setImg(im,im.dataset.psrc)});
   g.querySelectorAll('.pat').forEach(b=>b.classList.toggle('on',b.dataset.pat==S.bg.preset))}
-function bgdirq(){const [dx,dy]=$('#bgdir').value.split(',').map(Number),v=+$('#bgspd').value;return `scroll_x=${dx*v}&scroll_y=${dy*v}`}
+function bgdirq(){const [dx,dy]=$('#bgdir').value.split(',').map(Number),v=+$('#bgspd').value;return `scroll_x=${-dx*v}&scroll_y=${dy*v}`}
 function bgq(){return `mode=${$('#bgtype').value}&size=${$('#bgsize').value}&fit=${$('#bgfit').value}&dim=${$('#dim').value/100}&${bgdirq()}&dither=${$('#bgdither').checked?1:0}&c1=${encodeURIComponent($('#bgc1').dataset.set?$('#bgc1').value:'')}&c2=${encodeURIComponent($('#bgc2').dataset.set?$('#bgc2').value:'')}`}
 function renderCart(){
   const c=S.cart, sel=$('#cartsel'), fit=mb=>c.fits.includes(mb);

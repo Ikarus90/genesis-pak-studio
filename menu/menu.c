@@ -541,6 +541,26 @@ void (*const vectors[64])(void) = {
 __attribute__((section(".header"), used))
 const char header[256] = {0};   /* filled in by the generator */
 
+static __attribute__((noinline)) void pulse_tick(void) {
+    G.pulse_ph = (G.pulse_ph + 1) & 63;
+    if (!(G.pulse_ph & 1)) {
+        int t = G.pulse_ph < 32 ? G.pulse_ph : 63 - G.pulse_ph;       /* 0..31 */
+        cram_addr(28); VDPD16 = lerp_all(cfg->ui_col[2], cfg->ui_col[3], t >> 1);
+    }
+}
+
+/* Background scroll. Kept in its own function: inside the big main loop LLVM spilled a 16-bit
+   variable with a 4-byte movem.l, overwriting the neighbouring slot (the &cfg->scroll_y pointer),
+   so the vertical scroll read garbage. */
+static __attribute__((noinline)) void scroll_bg(void) {
+    if (!(cfg->flags & F_BG) || (cfg->flags & F_BGFULL)) return;
+    s16 sx = cfg->scroll_x, sy = cfg->scroll_y;
+    if (!sx && !sy) return;
+    G.bgx += sx; G.bgy += sy;
+    vram_addr(HSCRL + 2); VDPD16 = (u16)(-(s16)(G.bgx >> 4)) & 0x3FF;
+    vsram_addr(2); VDPD16 = (G.bgy >> 4) & 0x1FF;
+}
+
 void main(void) {
     int i, pad, prev = 0, rep = 0, conf = 0, conf_wait = 0;
     G.ngames = cfg->ngames; G.sel = 0;
@@ -580,16 +600,8 @@ void main(void) {
     for (;;) {
         vsync();
         /* background scroll + pulse colour */
-        if ((cfg->flags & F_BG) && !(cfg->flags & F_BGFULL) && (cfg->scroll_x || cfg->scroll_y)) {
-            G.bgx += (s16)cfg->scroll_x; G.bgy += (s16)cfg->scroll_y;
-            vram_addr(HSCRL + 2); VDPD16 = (u16)(-(s16)(G.bgx >> 4)) & 0x3FF;
-            vsram_addr(2); VDPD16 = (G.bgy >> 4) & 0x1FF;
-        }
-        G.pulse_ph = (G.pulse_ph + 1) & 63;
-        if (!(G.pulse_ph & 1)) {
-            int t = G.pulse_ph < 32 ? G.pulse_ph : 63 - G.pulse_ph;       /* 0..31 */
-            cram_addr(28); VDPD16 = lerp_all(cfg->ui_col[2], cfg->ui_col[3], t >> 1);
-        }
+        scroll_bg();
+        pulse_tick();
         if (G.anim) anim_step();
         else if (G.pend) { int d = G.pend - 1; G.pend = 0; anim_begin(d); }
         pad = pad_read();
