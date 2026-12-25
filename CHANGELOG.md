@@ -1,5 +1,9 @@
 # Changelog
 
+## 6.12 (tema de Natal)
+* Visual natalino: cores vermelho/verde/dourado, pisca-pisca no topo, gorro de Papai Noel no logo e neve caindo. O fundo da cidade continua o mesmo.
+* Botão "Efeitos" (canto inferior) liga/desliga neve e luzes, e lembra a escolha. Respeita "reduzir movimento" do sistema.
+
 ## 6.11 (correção da rolagem do fundo)
 * **ROM:** a rolagem vertical (e portanto as diagonais) não funcionava no cartucho. O compilador (LLVM m68k) salvava uma variável de 16 bits com um `movem.l` de 4 bytes e sobrescrevia o ponteiro de `scroll_y` no laço do menu. A rolagem e o pulso de cor agora ficam em funções próprias, e o `menu/build.sh` falha se esse padrão de spill reaparecer.
 * **Interface/prévia:** as direções horizontais estavam invertidas (esquerda ia para a direita, e as diagonais saíam trocadas). Agora ← → ↖ ↗ ↙ ↘ ↑ ↓ correspondem ao movimento real, na prévia e na ROM.

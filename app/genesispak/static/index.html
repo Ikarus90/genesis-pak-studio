@@ -128,8 +128,48 @@ footer{max-width:1500px;margin:0 auto;padding:6px 24px 30px;color:#b4c3e6;text-s
 footer a{color:#8fb4ff}
 @media(max-width:720px){header small{display:none}header{padding:12px 14px}.hsum{display:none}.tabbar{margin:0 10px 6px}.tabbar button span.tx{display:none}.tabbar button.on span.tx{display:inline}main{padding:12px 10px 24px}.card{padding:16px 14px}}
 </style>
+<style id="xmas">
+/* tema de Natal */
+:root{--acc:#e8475a;--acc2:#2fbf71;--gold:#ffd25a;--grad:linear-gradient(135deg,#d92f45,#1f9d58);--line2:#3a3350}
+body{--shadow:0 8px 30px rgba(0,0,0,.4)}
+button.pri,.btn.pri{box-shadow:0 4px 16px rgba(217,47,69,.4)}
+.logo{box-shadow:0 6px 18px rgba(217,47,69,.45);position:relative;overflow:visible}
+.logo svg.hat{position:absolute;left:-8px;top:-16px;width:34px;height:26px;stroke:none;transform:rotate(-14deg);pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
+.lights{position:fixed;top:0;left:0;right:0;height:26px;z-index:50;pointer-events:none;display:flex;justify-content:space-between;overflow:hidden}
+.lights:before{content:"";position:absolute;left:0;right:0;top:0;height:10px;border-bottom:2px solid #2b2b2b;border-radius:0 0 50% 50%/0 0 100% 100%;opacity:.8}
+.lights i{position:relative;width:10px;height:14px;margin-top:6px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:var(--c);box-shadow:0 0 10px 3px var(--c);animation:tw 1.6s ease-in-out infinite;animation-delay:var(--d)}
+.lights i:nth-child(4n+1){--c:#ff4d5e}.lights i:nth-child(4n+2){--c:#ffd25a}.lights i:nth-child(4n+3){--c:#3ddc84}.lights i:nth-child(4n){--c:#5bb8ff}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.35}}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+header{padding-top:34px}
+header h1 span{background:linear-gradient(90deg,#ff6b7d,#ffd25a,#5fe3a1);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tabbar button.on{box-shadow:inset 0 -2px 0 var(--gold)}
+#xtog{position:fixed;right:12px;bottom:12px;z-index:60;padding:6px 10px;font-size:13px;border-radius:999px;opacity:.85}
+.xoff .lights,.xoff #snow{display:none}
+@media (prefers-reduced-motion:reduce){.lights i{animation:none}}
+</style>
 </head>
 <body>
+<div class="lights" id="lights"></div>
+<canvas id="snow"></canvas>
+<button id="xtog" title="Ligar/desligar efeitos de Natal">🎄 Efeitos</button>
+<script>
+(function(){
+ var L=document.getElementById('lights'),n=Math.ceil(innerWidth/38);
+ for(var i=0;i<n;i++){var e=document.createElement('i');e.style.setProperty('--d',(i%5)*.3+'s');L.appendChild(e)}
+ var cv=document.getElementById('snow'),x=cv.getContext('2d'),W,H,F=[],on=true,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ try{if(localStorage.getItem('gps_xmas')==='0'){on=false;document.documentElement.classList.add('xoff')}}catch(e){}
+ function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener('resize',rs);
+ var N=reduce?0:Math.min(90,Math.round(innerWidth/16));
+ for(var i=0;i<N;i++)F.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.6+.8,v:Math.random()*.9+.35,p:Math.random()*6.3});
+ function t(){requestAnimationFrame(t);if(!on)return;x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.85)';
+  for(var i=0;i<F.length;i++){var f=F[i];f.y+=f.v;f.p+=.02;f.x+=Math.sin(f.p)*.4;if(f.y>H+5){f.y=-5;f.x=Math.random()*W}
+   x.beginPath();x.arc(f.x,f.y,f.r,0,6.3);x.fill()}}
+ t();
+ document.getElementById('xtog').onclick=function(){on=!on;document.documentElement.classList.toggle('xoff',!on);try{localStorage.setItem('gps_xmas',on?'1':'0')}catch(e){}};
+ addEventListener('DOMContentLoaded',function(){var lg=document.querySelector('.logo');if(lg)lg.insertAdjacentHTML('beforeend','<svg class="hat" viewBox="0 0 34 26"><path d="M3 22C5 8 14 2 27 4c-6 3-8 8-8 14z" fill="#e0243b"/><path d="M1 20h28c2 0 3 4 0 5H3c-3-1-3-4-2-5z" fill="#fff"/><circle cx="28" cy="5" r="4" fill="#fff"/></svg>')});
+})();
+</script>
 <header>
   <div class="logo"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 3v5h8V3M8 14h8M8 17h5"/></svg></div>
   <div><h1>Genesis Pak <span>Studio</span></h1><small>Crie uma ROM multi-jogos para Mega Drive / Genesis, com menu, capas e música</small></div>
